@@ -10,6 +10,7 @@ import {
   useState,
 } from "react";
 import Image from "next/image";
+import { MessengerLinks } from "../messenger-links";
 import type { Locale, SiteContent } from "../../../constants/content";
 import { profileSecondaryImage } from "../../../constants/images";
 import {
@@ -398,6 +399,7 @@ export function ContactSection({ content, locale }: ContactSectionProps) {
               </a>{" "}
               {content.contact.phoneCallout.trail}
             </p>
+            <MessengerLinks locale={locale} />
           </div>
 
           {isSubmitted ? (

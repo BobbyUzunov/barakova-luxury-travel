@@ -78,7 +78,7 @@ function buildStaticFaqs(locale: Locale): FaqEntry[] {
           "свържа",
           "0883",
         ],
-        answer: `Можете да се свържете с нас на телефон ${contactPhoneDisplay} или на ${contactEmail}. Също така можете да попълните формата за запитване в секция „Контакт“ на сайта.`,
+        answer: `Можете да се свържете с нас на телефон ${contactPhoneDisplay} (също във Viber и WhatsApp) или на ${contactEmail}. Също така можете да попълните формата за запитване в секция „Контакт“ на сайта.`,
       },
       {
         id: "consultation",
@@ -182,7 +182,7 @@ function buildStaticFaqs(locale: Locale): FaqEntry[] {
         "reach",
         "0883",
       ],
-      answer: `You can reach us at ${contactPhoneDisplay} or ${contactEmail}. You can also use the inquiry form in the Contact section of the website.`,
+      answer: `You can reach us at ${contactPhoneDisplay} (also on Viber and WhatsApp) or ${contactEmail}. You can also use the inquiry form in the Contact section of the website.`,
     },
     {
       id: "consultation",

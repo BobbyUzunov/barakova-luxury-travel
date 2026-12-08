@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MessengerLinks } from "../messenger-links";
 import type { Locale, SiteContent } from "../../../constants/content";
 import { localePath } from "../../../constants/i18n";
 import {
@@ -56,6 +57,7 @@ export function SiteFooter({ content, locale }: SiteFooterProps) {
               {contactPhoneDisplay}
             </a>
           </div>
+          <MessengerLinks className="footer-messenger-links" locale={locale} />
         </div>
       </div>
 
