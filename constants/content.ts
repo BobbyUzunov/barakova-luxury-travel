@@ -23,6 +23,7 @@ export type BlogPost = {
   title: string;
   excerpt: string;
   image: string;
+  /** Optional publish label; leave empty rather than inventing one. */
   date: string;
   category: string;
   readTime: string;

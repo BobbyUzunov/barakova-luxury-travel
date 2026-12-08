@@ -38,12 +38,14 @@ export function HubListingPage({ kind, locale }: HubListingPageProps) {
       </div>
 
       {kind === "destinations" ? (
-        <DestinationsSection content={content} locale={locale} />
+        <DestinationsSection content={content} hideHeading locale={locale} />
       ) : null}
       {kind === "cruises" ? (
-        <CruisesSection content={content} locale={locale} />
+        <CruisesSection content={content} hideHeading locale={locale} />
       ) : null}
-      {kind === "blog" ? <BlogSection content={content} locale={locale} /> : null}
+      {kind === "blog" ? (
+        <BlogSection content={content} hideHeading locale={locale} />
+      ) : null}
 
       <SiteFooter content={content} locale={locale} />
     </main>

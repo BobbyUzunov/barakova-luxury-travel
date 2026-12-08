@@ -29,7 +29,7 @@ export const contentBg = {
   },
   servicesSection: {
     eyebrow: "Услуги",
-    title: "Как мога да ви помогна",
+    title: "Как мога да Ви помогна",
   },
   services: [
     {
@@ -60,7 +60,7 @@ export const contentBg = {
     {
       title: "Персонални маршрути",
       description:
-        "Планиране според вашия ритъм, бюджет, интереси и предпочитан стил на пътуване.",
+        "Планиране според Вашия ритъм, бюджет, интереси и предпочитан стил на пътуване.",
     },
   ],
   steps: [
@@ -112,7 +112,7 @@ export const contentBg = {
       gallery: [
         "https://images.unsplash.com/photo-1573843981267-be1999ff37cd?auto=format&fit=crop&w=1400&q=88",
         "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1200&q=88",
-        "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=88",
+        "https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?auto=format&fit=crop&w=1200&q=88",
       ],
     },
     {
@@ -168,7 +168,7 @@ export const contentBg = {
       ],
       gallery: [
         "https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?auto=format&fit=crop&w=1400&q=88",
-        "https://images.unsplash.com/photo-1540202404-a2f29016b523?auto=format&fit=crop&w=1200&q=88",
+        "https://images.unsplash.com/photo-1513415563383-4e580ed27a46?auto=format&fit=crop&w=1200&q=88",
         "https://images.unsplash.com/photo-1520454974749-611b7248ffdb?auto=format&fit=crop&w=1200&q=88",
       ],
     },
@@ -183,11 +183,11 @@ export const contentBg = {
       highlights: [
         "Бели плажове и топла тропическа вода",
         "Автентична атмосфера и възможност за културни преживявания",
-        "Подходящ за комбиниране с сафари или по-дълъг маршрут",
+        "Подходящ за комбиниране със сафари или по-дълъг маршрут",
       ],
       gallery: [
         "https://images.unsplash.com/photo-1586861635167-e5223aadc9fe?auto=format&fit=crop&w=1400&q=88",
-        "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=88",
+        "https://images.unsplash.com/photo-1620896712848-d05411ec91ec?auto=format&fit=crop&w=1200&q=88",
         "https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1200&q=88",
       ],
     },
@@ -253,7 +253,7 @@ export const contentBg = {
       description:
         "Карибски плажове, палми, топъл океан и курортна почивка.",
       image:
-        "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=88",
+        "https://images.unsplash.com/photo-1781901340491-4b7220d28f2f?auto=format&fit=crop&w=1200&q=88",
       detail:
         "Доминикана е избор за лека, слънчева и комфортна карибска почивка. Подходяща е за клиенти, които искат красив плаж, добър курорт, спокойствие и усещане за пълно откъсване.",
       highlights: [
@@ -262,8 +262,8 @@ export const contentBg = {
         "Подходяща за релакс, романтика и безгрижна почивка",
       ],
       gallery: [
-        "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=88",
-        "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1200&q=88",
+        "https://images.unsplash.com/photo-1781901340491-4b7220d28f2f?auto=format&fit=crop&w=1400&q=88",
+        "https://images.unsplash.com/photo-1705507972578-78537a2dda73?auto=format&fit=crop&w=1200&q=88",
         "https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1200&q=88",
       ],
     },
@@ -321,7 +321,7 @@ export const contentBg = {
       gallery: [
         "https://images.unsplash.com/photo-1512813195386-6cf811ad3542?auto=format&fit=crop&w=1400&q=88",
         "https://images.unsplash.com/photo-1518638150340-f706e86654de?auto=format&fit=crop&w=1200&q=88",
-        "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=88",
+        "https://images.unsplash.com/photo-1775159363607-c78429fe81af?auto=format&fit=crop&w=1200&q=88",
       ],
     },
   ],
@@ -367,8 +367,8 @@ export const contentBg = {
       ],
       gallery: [
         "https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=1400&q=88",
-        "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=88",
-        "https://images.unsplash.com/photo-1533104816931-20fa691ff6ca?auto=format&fit=crop&w=1200&q=88",
+        "https://images.unsplash.com/photo-1580502304784-8985b7eb7260?auto=format&fit=crop&w=1200&q=88",
+        "https://images.unsplash.com/photo-1601581875309-fafbf2d3ed3a?auto=format&fit=crop&w=1200&q=88",
       ],
     },
     {
@@ -376,7 +376,7 @@ export const contentBg = {
       description:
         "Топъл океан, меки плажове и цветни островни спирки.",
       image:
-        "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=88",
+        "https://images.unsplash.com/photo-1717541262982-731503ac4dc2?auto=format&fit=crop&w=1200&q=88",
       detail:
         "Карибският круиз е избор за слънце, красиви плажове и безгрижна атмосфера. Маршрутът може да включва различни острови, всяко място със собствен характер и настроение.",
       highlights: [
@@ -385,9 +385,9 @@ export const contentBg = {
         "Подходящ за зимно бягство към топли дестинации",
       ],
       gallery: [
-        "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=88",
+        "https://images.unsplash.com/photo-1717541262982-731503ac4dc2?auto=format&fit=crop&w=1400&q=88",
         "https://images.unsplash.com/photo-1512813195386-6cf811ad3542?auto=format&fit=crop&w=1200&q=88",
-        "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1200&q=88",
+        "https://images.unsplash.com/photo-1548574505-5e239809ee19?auto=format&fit=crop&w=1200&q=88",
       ],
     },
     {
@@ -395,7 +395,7 @@ export const contentBg = {
       description:
         "Тишина, драматични фиорди и гледки, които остават в съзнанието.",
       image:
-        "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1200&q=88",
+        "https://images.unsplash.com/photo-1783254162865-4d809ce181ae?auto=format&fit=crop&w=1200&q=88",
       detail:
         "Круизът из норвежките фиорди е за клиенти, които търсят природна красота, чист въздух и пътуване с по-спокойна, изискана атмосфера.",
       highlights: [
@@ -404,9 +404,9 @@ export const contentBg = {
         "Различен тип лукс с фокус върху гледки и спокойствие",
       ],
       gallery: [
-        "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1400&q=88",
-        "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=88",
-        "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=88",
+        "https://images.unsplash.com/photo-1783254162865-4d809ce181ae?auto=format&fit=crop&w=1400&q=88",
+        "https://images.unsplash.com/photo-1705512604302-3dc9d171832c?auto=format&fit=crop&w=1200&q=88",
+        "https://images.unsplash.com/photo-1664825381616-5cb8397fd9b1?auto=format&fit=crop&w=1200&q=88",
       ],
     },
     {
@@ -424,8 +424,8 @@ export const contentBg = {
       ],
       gallery: [
         "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1400&q=88",
-        "https://images.unsplash.com/photo-1518684079-3c830dcef090?auto=format&fit=crop&w=1200&q=88",
-        "https://images.unsplash.com/photo-1526495124232-a04e1849168c?auto=format&fit=crop&w=1200&q=88",
+        "https://images.unsplash.com/photo-1512632578888-169bbbc64f33?auto=format&fit=crop&w=1200&q=88",
+        "https://images.unsplash.com/photo-1599640842225-85d111c60e6b?auto=format&fit=crop&w=1200&q=88",
       ],
     },
     {
@@ -433,7 +433,7 @@ export const contentBg = {
       description:
         "Култура, прецизност и подбрани спирки с различен ритъм.",
       image:
-        "https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&fit=crop&w=1200&q=88",
+        "https://images.unsplash.com/photo-1724325085814-2652cbe91d53?auto=format&fit=crop&w=1200&q=88",
       detail:
         "Круизните маршрути в Азия могат да съчетаят Япония, Сингапур, Китай или други спирки според сезона. Подходящи са за клиенти, които искат културно богато пътуване с удобството на корабен маршрут.",
       highlights: [
@@ -442,7 +442,7 @@ export const contentBg = {
         "Подходящо за клиенти, които искат различно и добре организирано пътуване",
       ],
       gallery: [
-        "https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&fit=crop&w=1400&q=88",
+        "https://images.unsplash.com/photo-1724325085814-2652cbe91d53?auto=format&fit=crop&w=1400&q=88",
         "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=1200&q=88",
         "https://images.unsplash.com/photo-1508804185872-d7badad00f7d?auto=format&fit=crop&w=1200&q=88",
       ],
@@ -472,9 +472,9 @@ export const contentBg = {
           "За атмосферата, локацията и онези тихи детайли, които превръщат престоя в истинско преживяване.",
         image:
           "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=88",
-        date: "Нова статия",
+        date: "",
         category: "Личен опит",
-        readTime: "4 мин. четене",
+        readTime: "1 мин. четене",
         paragraphs: [
           "Когато избирам хотел, не гледам само красивите снимки. За мен са важни локацията, усещането за спокойствие, качеството на обслужване и това дали мястото отговаря на стила на пътуването.",
           "Понякога най-добрият избор не е най-популярният хотел, а онзи, който има правилната атмосфера за конкретния човек. Затова винаги сравнявам не само цена и категория, а цялостното преживяване.",
@@ -484,12 +484,12 @@ export const contentBg = {
       {
         title: "Малдивите отвъд красивите снимки",
         excerpt:
-          "Как да изберете правилния остров, точния тип вила и усещането, което най-много подхожда на вашата почивка.",
+          "Как да изберете правилния остров, точния тип вила и усещането, което най-много подхожда на Вашата почивка.",
         image:
           "https://images.unsplash.com/photo-1573843981267-be1999ff37cd?auto=format&fit=crop&w=1200&q=88",
-        date: "Скоро",
+        date: "",
         category: "Дестинации",
-        readTime: "5 мин. четене",
+        readTime: "1 мин. четене",
         paragraphs: [
           "Малдивите изглеждат еднакво красиви на снимки, но всеки остров има различно усещане. Някои са по-подходящи за тишина и романтика, други за семейства, водни спортове или по-богата програма.",
           "Важни са трансферът, размерът на острова, плажът, ресторантите, типът вила и нивото на обслужване. Именно тези детайли определят дали почивката ще се усеща лека и специална.",
@@ -502,9 +502,9 @@ export const contentBg = {
           "Добре подреденият маршрут носи спокойствие, лекота и повече време за моментите, които наистина си заслужават.",
         image:
           "https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1200&q=88",
-        date: "Скоро",
+        date: "",
         category: "Планиране",
-        readTime: "3 мин. четене",
+        readTime: "1 мин. четене",
         paragraphs: [
           "Добре планираният маршрут не означава всяка минута да бъде запълнена. Напротив, той дава структура, спокойствие и свобода да се насладите на мястото без излишен стрес.",
           "Когато маршрутът е съобразен с темпо, интереси и бюджет, пътуването се усеща много по-леко. Избягват се неподходящи локации, неудобни трансфери и случайни решения в последния момент.",
@@ -521,7 +521,7 @@ export const contentBg = {
     {
       title: "Персонален подход",
       description:
-        "Всяко предложение се подбира според вашите желания, начин на пътуване и лична представа за комфорт.",
+        "Всяко предложение се подбира според Вашите желания, начин на пътуване и лична представа за комфорт.",
     },
     {
       title: "Подбрани луксозни предложения",
@@ -602,7 +602,7 @@ export const contentBg = {
   finalCta: {
     eyebrow: "Контакт",
     title: "Готови ли сте за следващото си незабравимо пътуване?",
-    subtitle: "Нека създадем вашето следващо луксозно преживяване.",
+    subtitle: "Нека създадем Вашето следващо луксозно преживяване.",
     button: "Заявете персонална консултация",
   },
   inquiryAgent: {
@@ -646,7 +646,7 @@ export const contentBg = {
     eyebrow: "Запитване",
     title: "Заявете своята персонална консултация",
     subtitle:
-      "Споделете какво търсите и ще получите внимателно подбрани идеи за вашето следващо пътуване.",
+      "Споделете какво търсите и ще получите внимателно подбрани идеи за Вашето следващо пътуване.",
     trustTitle: "Защо да изпратите запитване?",
     trustItems: [
       "Персонален подход",
@@ -657,7 +657,7 @@ export const contentBg = {
     phoneCallout: {
       title: "Предпочитате директен разговор?",
       lead: "Свържете се с нас на",
-      trail: "или попълнете формата и ще се свържем с вас.",
+      trail: "или попълнете формата и ще се свържем с Вас.",
     },
     fields: {
       fullName: "Име и фамилия",
@@ -684,7 +684,7 @@ export const contentBg = {
       "Резюмето във формата е редактирано. Можете да го запазите или да го замените с актуалното от разговора.",
     handoffReplaceSummary: "Замени резюмето от разговора",
     handoffMessageTooLongNotice:
-      "Съобщението няма място за резюмето. Съкратете текста и опитайте отново — вашият текст не е променен.",
+      "Съобщението няма място за резюмето. Съкратете текста и опитайте отново — Вашият текст не е променен.",
     handoffEditMessage: "Редактирай съобщението",
     validation: {
       fullName: "Моля, въведете име и фамилия.",
@@ -702,12 +702,12 @@ export const contentBg = {
     },
     success: {
       title: "Благодарим за запитването.",
-      message: "Ще се свържем с вас възможно най-скоро.",
+      message: "Ще се свържем с Вас възможно най-скоро.",
       reset: "Изпратете ново запитване",
     },
   },
   footer: {
-    quote: "Следващото ви незабравимо пътуване започва оттук.",
+    quote: "Следващото Ви незабравимо пътуване започва оттук.",
     brandText:
       "Персонални консултации за луксозни пътувания, подбрани с внимание към всеки детайл.",
     navigationTitle: "Навигация",

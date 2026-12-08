@@ -7,26 +7,31 @@ import { DestinationImage } from "../destination-image";
 type DestinationsSectionProps = {
   content: SiteContent;
   locale: Locale;
+  /** The hub page has its own h1 and is itself the "view all" target. */
+  hideHeading?: boolean;
 };
 
 export function DestinationsSection({
   content,
+  hideHeading = false,
   locale,
 }: DestinationsSectionProps) {
   return (
     <section className="section-shell" id="destinations">
-      <div className="section-heading">
-        <p>{content.destinationsSection.eyebrow}</p>
-        <h2>{content.destinationsSection.title}</h2>
-        {content.destinationsSection.viewAllLabel ? (
-          <Link
-            className="section-view-all"
-            href={localePath(locale, "/destinations")}
-          >
-            {content.destinationsSection.viewAllLabel}
-          </Link>
-        ) : null}
-      </div>
+      {hideHeading ? null : (
+        <div className="section-heading">
+          <p>{content.destinationsSection.eyebrow}</p>
+          <h2>{content.destinationsSection.title}</h2>
+          {content.destinationsSection.viewAllLabel ? (
+            <Link
+              className="section-view-all"
+              href={localePath(locale, "/destinations")}
+            >
+              {content.destinationsSection.viewAllLabel}
+            </Link>
+          ) : null}
+        </div>
+      )}
       <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {content.destinations.map((destination, index) => (
           <Link

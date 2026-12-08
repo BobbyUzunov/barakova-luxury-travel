@@ -112,7 +112,7 @@ export const contentEn = {
       gallery: [
         "https://images.unsplash.com/photo-1573843981267-be1999ff37cd?auto=format&fit=crop&w=1400&q=88",
         "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1200&q=88",
-        "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=88",
+        "https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?auto=format&fit=crop&w=1200&q=88",
       ],
     },
     {
@@ -168,7 +168,7 @@ export const contentEn = {
       ],
       gallery: [
         "https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?auto=format&fit=crop&w=1400&q=88",
-        "https://images.unsplash.com/photo-1540202404-a2f29016b523?auto=format&fit=crop&w=1200&q=88",
+        "https://images.unsplash.com/photo-1513415563383-4e580ed27a46?auto=format&fit=crop&w=1200&q=88",
         "https://images.unsplash.com/photo-1520454974749-611b7248ffdb?auto=format&fit=crop&w=1200&q=88",
       ],
     },
@@ -187,7 +187,7 @@ export const contentEn = {
       ],
       gallery: [
         "https://images.unsplash.com/photo-1586861635167-e5223aadc9fe?auto=format&fit=crop&w=1400&q=88",
-        "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=88",
+        "https://images.unsplash.com/photo-1620896712848-d05411ec91ec?auto=format&fit=crop&w=1200&q=88",
         "https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1200&q=88",
       ],
     },
@@ -253,7 +253,7 @@ export const contentEn = {
       description:
         "Caribbean beaches, palms, warm ocean, and resort relaxation.",
       image:
-        "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=88",
+        "https://images.unsplash.com/photo-1781901340491-4b7220d28f2f?auto=format&fit=crop&w=1200&q=88",
       detail:
         "The Dominican Republic is a bright, easy, and comfortable Caribbean choice. It is ideal for clients who want a beautiful beach, a well-selected resort, calm days, and a complete feeling of escape.",
       highlights: [
@@ -262,8 +262,8 @@ export const contentEn = {
         "A strong choice for relaxation, romance, and effortless holidays",
       ],
       gallery: [
-        "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=88",
-        "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1200&q=88",
+        "https://images.unsplash.com/photo-1781901340491-4b7220d28f2f?auto=format&fit=crop&w=1400&q=88",
+        "https://images.unsplash.com/photo-1705507972578-78537a2dda73?auto=format&fit=crop&w=1200&q=88",
         "https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1200&q=88",
       ],
     },
@@ -321,7 +321,7 @@ export const contentEn = {
       gallery: [
         "https://images.unsplash.com/photo-1512813195386-6cf811ad3542?auto=format&fit=crop&w=1400&q=88",
         "https://images.unsplash.com/photo-1518638150340-f706e86654de?auto=format&fit=crop&w=1200&q=88",
-        "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=88",
+        "https://images.unsplash.com/photo-1775159363607-c78429fe81af?auto=format&fit=crop&w=1200&q=88",
       ],
     },
   ],
@@ -367,8 +367,8 @@ export const contentEn = {
       ],
       gallery: [
         "https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=1400&q=88",
-        "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=88",
-        "https://images.unsplash.com/photo-1533104816931-20fa691ff6ca?auto=format&fit=crop&w=1200&q=88",
+        "https://images.unsplash.com/photo-1580502304784-8985b7eb7260?auto=format&fit=crop&w=1200&q=88",
+        "https://images.unsplash.com/photo-1601581875309-fafbf2d3ed3a?auto=format&fit=crop&w=1200&q=88",
       ],
     },
     {
@@ -376,7 +376,7 @@ export const contentEn = {
       description:
         "Warm ocean, soft beaches, and colorful island stops.",
       image:
-        "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=88",
+        "https://images.unsplash.com/photo-1717541262982-731503ac4dc2?auto=format&fit=crop&w=1200&q=88",
       detail:
         "A Caribbean cruise is made for sun, beautiful beaches, and an effortless atmosphere. The route can include several islands, each with its own character and mood.",
       highlights: [
@@ -385,9 +385,9 @@ export const contentEn = {
         "A strong winter escape toward warm destinations",
       ],
       gallery: [
-        "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=88",
+        "https://images.unsplash.com/photo-1717541262982-731503ac4dc2?auto=format&fit=crop&w=1400&q=88",
         "https://images.unsplash.com/photo-1512813195386-6cf811ad3542?auto=format&fit=crop&w=1200&q=88",
-        "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1200&q=88",
+        "https://images.unsplash.com/photo-1548574505-5e239809ee19?auto=format&fit=crop&w=1200&q=88",
       ],
     },
     {
@@ -395,7 +395,7 @@ export const contentEn = {
       description:
         "Silence, dramatic fjords, and scenery that stays with you.",
       image:
-        "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1200&q=88",
+        "https://images.unsplash.com/photo-1783254162865-4d809ce181ae?auto=format&fit=crop&w=1200&q=88",
       detail:
         "A Norwegian fjords cruise is for clients who want natural beauty, clean air, and a slower, refined travel atmosphere shaped around extraordinary scenery.",
       highlights: [
@@ -404,9 +404,9 @@ export const contentEn = {
         "A different kind of luxury focused on views and calm",
       ],
       gallery: [
-        "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1400&q=88",
-        "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=88",
-        "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=88",
+        "https://images.unsplash.com/photo-1783254162865-4d809ce181ae?auto=format&fit=crop&w=1400&q=88",
+        "https://images.unsplash.com/photo-1705512604302-3dc9d171832c?auto=format&fit=crop&w=1200&q=88",
+        "https://images.unsplash.com/photo-1664825381616-5cb8397fd9b1?auto=format&fit=crop&w=1200&q=88",
       ],
     },
     {
@@ -424,8 +424,8 @@ export const contentEn = {
       ],
       gallery: [
         "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1400&q=88",
-        "https://images.unsplash.com/photo-1518684079-3c830dcef090?auto=format&fit=crop&w=1200&q=88",
-        "https://images.unsplash.com/photo-1526495124232-a04e1849168c?auto=format&fit=crop&w=1200&q=88",
+        "https://images.unsplash.com/photo-1512632578888-169bbbc64f33?auto=format&fit=crop&w=1200&q=88",
+        "https://images.unsplash.com/photo-1599640842225-85d111c60e6b?auto=format&fit=crop&w=1200&q=88",
       ],
     },
     {
@@ -433,7 +433,7 @@ export const contentEn = {
       description:
         "Culture, precision, and selected stops with a distinct rhythm.",
       image:
-        "https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&fit=crop&w=1200&q=88",
+        "https://images.unsplash.com/photo-1724325085814-2652cbe91d53?auto=format&fit=crop&w=1200&q=88",
       detail:
         "Cruise routes in Asia can combine Japan, Singapore, China, and other seasonal stops. They are ideal for clients who want culturally rich travel with the comfort of a sea itinerary.",
       highlights: [
@@ -442,7 +442,7 @@ export const contentEn = {
         "A refined option for clients who want something distinctive and well organized",
       ],
       gallery: [
-        "https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&fit=crop&w=1400&q=88",
+        "https://images.unsplash.com/photo-1724325085814-2652cbe91d53?auto=format&fit=crop&w=1400&q=88",
         "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=1200&q=88",
         "https://images.unsplash.com/photo-1508804185872-d7badad00f7d?auto=format&fit=crop&w=1200&q=88",
       ],
@@ -472,9 +472,9 @@ export const contentEn = {
           "On atmosphere, location, and the quiet details that turn a stay into a real experience.",
         image:
           "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=88",
-        date: "New article",
+        date: "",
         category: "Personal experience",
-        readTime: "4 min read",
+        readTime: "1 min read",
         paragraphs: [
           "When I choose a hotel, I do not look only at beautiful photos. Location, calm, quality of service, and whether the place matches the travel style all matter.",
           "Sometimes the best choice is not the most popular hotel, but the one with the right atmosphere for the person traveling. That is why I compare not only price and category, but the complete experience.",
@@ -487,9 +487,9 @@ export const contentEn = {
           "How to choose the right island, the right villa style, and the feeling that best fits your escape.",
         image:
           "https://images.unsplash.com/photo-1573843981267-be1999ff37cd?auto=format&fit=crop&w=1200&q=88",
-        date: "Coming soon",
+        date: "",
         category: "Destinations",
-        readTime: "5 min read",
+        readTime: "1 min read",
         paragraphs: [
           "The Maldives may look equally beautiful in photos, but every island feels different. Some are better for silence and romance, others for families, water sports, or a richer program.",
           "Transfers, island size, beach quality, restaurants, villa type, and service level all matter. These details shape whether the holiday feels effortless and special.",
@@ -502,9 +502,9 @@ export const contentEn = {
           "A well-shaped route brings calm, ease, and more space for the moments that truly matter.",
         image:
           "https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1200&q=88",
-        date: "Coming soon",
+        date: "",
         category: "Planning",
-        readTime: "3 min read",
+        readTime: "1 min read",
         paragraphs: [
           "A well-planned itinerary does not mean every minute has to be filled. It gives structure, calm, and freedom to enjoy the place without unnecessary stress.",
           "When the route fits your rhythm, interests, and budget, the journey feels much easier. It avoids unsuitable locations, inconvenient transfers, and last-minute random decisions.",

@@ -65,7 +65,7 @@ export function BlogModal({
           <div className="blog-modal-meta">
             <span>{post.category}</span>
             <small>
-              {post.date} · {post.readTime}
+              {[post.date, post.readTime].filter(Boolean).join(" · ")}
             </small>
           </div>
           <h2 id={labelId}>{post.title}</h2>
