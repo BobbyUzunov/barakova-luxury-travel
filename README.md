@@ -14,7 +14,7 @@
 - Контактна форма с валидация, **Cloudflare Turnstile** и имейл чрез **Resend**
 - Хибриден **AI асистент** (FAQ + OpenAI fallback) — свободен текст, без quick replies
 - Sticky **Call now** бутон на mobile (`0883 770 909`)
-- Фоново hero видео чрез **Vimeo** embed + статичен poster
+- Фоново hero видео, хостнато в сайта (`public/videos/`): хоризонтално за десктоп, вертикално за телефон, с poster от първия кадър
 - Cookie consent банер + **Google Analytics** (само след съгласие)
 - Политика за поверителност (`/bg/privacy`, `/en/privacy`)
 - Security headers в production (CSP, HSTS, X-Frame-Options и др.; изключени в `next dev`)
@@ -27,7 +27,7 @@
 - **React 19** + **TypeScript**
 - **Tailwind CSS 4.3**
 - **Vercel** (hosting, deploy от `main`)
-- **Resend** · **Cloudflare Turnstile** · **Upstash Redis** · **OpenAI** · **Vimeo**
+- **Resend** · **Cloudflare Turnstile** · **Upstash Redis** · **OpenAI**
 
 ## Стартиране локално
 
@@ -155,7 +155,6 @@ Intercepting `{modal}` се рендерира **извън** `#app-content`, з
 
 - **Google Analytics** (със съгласие)
 - **Cloudflare Turnstile** (контактна форма)
-- **Vimeo** (вградено hero видео)
 - **OpenAI** (AI асистент при сложни въпроси)
 - **Resend**, **Vercel**, **Upstash**
 

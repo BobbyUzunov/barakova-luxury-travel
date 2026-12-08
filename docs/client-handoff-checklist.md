@@ -23,7 +23,7 @@
 ### Design & experience
 - Premium, boutique landing page design
 - Responsive, mobile-first layout
-- Cinematic hero with Vimeo background video and static poster fallback
+- Cinematic hero background video (self-hosted; landscape on desktop, vertical on phones) with poster fallback
 - Sticky “Call now” button on mobile (`0883 770 909`)
 - Cookie consent banner and privacy policy page
 
@@ -70,7 +70,7 @@ Use this checklist before signing off on the handoff. Test on at least one phone
 - [ ] Call the phone number from the site and confirm it connects
 - [ ] Switch between Bulgarian and English and spot-check key pages
 - [ ] Accept or decline cookies and confirm the banner behaves correctly
-- [ ] Read the privacy policy page in both languages (covers Vimeo, Turnstile, OpenAI, and analytics)
+- [ ] Read the privacy policy page in both languages (covers Turnstile, OpenAI, and analytics)
 - [ ] Open the AI chat assistant (bottom-right), ask a question, and close it with Escape or the close button
 - [ ] On desktop, tab through the homepage and confirm focus is visible on links and buttons
 
@@ -120,7 +120,7 @@ These items are configured in Vercel and Resend (not in the website UI). Confirm
 Test on iPhone (Safari) and Android (Chrome) if possible.
 
 - [ ] Homepage loads quickly; hero poster image appears before video
-- [ ] Vimeo background video plays (muted, looping) where supported
+- [ ] Hero background video plays (muted, looping) on desktop and phone
 - [ ] Hero text remains readable over video and poster
 - [ ] Sticky **“Обади се веднага”** / **“Call now”** button is visible and taps through to the phone dialer
 - [ ] Sticky call button does not overlap the cookie banner awkwardly

@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import type { SiteContent } from "../../../../constants/content";
-import { heroImage } from "../../../../constants/images";
 import { HeroBackground } from "../hero-background";
 
 type HeroSectionProps = {
@@ -20,8 +19,6 @@ export function HeroSection({ content }: HeroSectionProps) {
       <h1 className="sr-only">{content.hero.title}</h1>
       <HeroBackground
         imageAlt={content.imageAlts.hero}
-        imageSrc={heroImage}
-        videoTitle={content.imageAlts.heroVideo}
         onVideoActiveChange={setHeroVideoActive}
       />
       <div

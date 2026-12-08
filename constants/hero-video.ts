@@ -1,52 +1,42 @@
-export const heroVimeoVideoId = "1235036523";
+/**
+ * Hero background clips are self-hosted in public/videos/ (served by Vercel's
+ * CDN) instead of an embedded player: no third-party requests, no plan limits,
+ * and a separate vertical cut for phones so nothing gets cropped into a blur.
+ *
+ * Sources (Pexels license, free for commercial use):
+ * - desktop: Pexels #4701090, 1920x1080, 14 s seamless loop
+ * - mobile:  Pexels #31030567, 720x1280, 12 s seamless loop
+ * Each poster is the first frame of its clip, so the fade-in has no jump.
+ */
+export const heroVideoSources = {
+  desktop: {
+    video: "/videos/hero-maldives-desktop.mp4",
+    poster: "/videos/hero-maldives-desktop-poster.webp",
+    width: 1920,
+    height: 1080,
+  },
+  mobile: {
+    video: "/videos/hero-maldives-mobile.mp4",
+    poster: "/videos/hero-maldives-mobile-poster.webp",
+    width: 720,
+    height: 1280,
+  },
+} as const;
+
+export type HeroVideoVariant = keyof typeof heroVideoSources;
+
+export function getHeroVideoVariant(isMobile: boolean): HeroVideoVariant {
+  return isMobile ? "mobile" : "desktop";
+}
 
 /**
  * Seconds of real playback before the poster may fade out.
- * `playing` alone can fire while the first frame is still black.
+ * `playing` alone can fire while the first frame is still decoding.
  */
 export const heroVideoRevealSeconds = 0.2;
 
-/**
- * Muted looping embed without Vimeo background mode.
- * Background mode is limited to paid plans; this account is free, so
- * `background=1` can leave the player on an error or spinner instead of
- * the clip. The poster stays on top until playback is confirmed.
- */
-const heroVimeoParams = new URLSearchParams({
-  api: "1",
-  autoplay: "1",
-  autopause: "0",
-  loop: "1",
-  muted: "1",
-  playsinline: "1",
-  title: "0",
-  byline: "0",
-  portrait: "0",
-  controls: "0",
-  keyboard: "0",
-  dnt: "1",
-  transparent: "0",
-});
-
-export const heroVimeoEmbedUrl = `https://player.vimeo.com/video/${heroVimeoVideoId}?${heroVimeoParams.toString()}`;
-
-export type HeroVimeoPlayerMessage = {
-  event?: string;
-  data?: {
-    seconds?: number;
-  };
-};
-
-export function shouldRevealHeroVideo(message: HeroVimeoPlayerMessage) {
-  if (message.event !== "timeupdate" && message.event !== "playProgress") {
-    return false;
-  }
-
-  return (message.data?.seconds ?? 0) >= heroVideoRevealSeconds;
-}
-
-export function isHeroVideoPlayerError(message: HeroVimeoPlayerMessage) {
-  return message.event === "error";
+export function shouldRevealHeroVideo(currentTime: number) {
+  return currentTime >= heroVideoRevealSeconds;
 }
 
 export const heroMobileMaxWidth = 767;
@@ -64,37 +54,49 @@ type NetworkInformation = {
   effectiveType?: string;
 };
 
-export function canUseHeroVideo() {
-  if (typeof window === "undefined") {
+type HeroVideoEnvironment = {
+  prefersReducedMotion: boolean;
+  saveData?: boolean;
+  effectiveType?: string;
+  isMobile: boolean;
+};
+
+/** Pure decision so it can be unit-tested without a browser. */
+export function canPlayHeroVideo({
+  prefersReducedMotion,
+  saveData,
+  effectiveType,
+  isMobile,
+}: HeroVideoEnvironment) {
+  if (prefersReducedMotion || saveData) {
     return false;
   }
 
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if (effectiveType === "2g" || effectiveType === "slow-2g") {
     return false;
   }
 
-  const connection = (navigator as Navigator & { connection?: NetworkInformation })
-    .connection;
-
-  if (connection?.saveData) {
-    return false;
-  }
-
-  if (
-    connection?.effectiveType === "2g" ||
-    connection?.effectiveType === "slow-2g"
-  ) {
+  // On a phone over 3G the poster beats a stalling video.
+  if (isMobile && effectiveType === "3g") {
     return false;
   }
 
   return true;
 }
 
-/**
- * The clip is 16:9 landscape; on a portrait phone it would be cropped to a
- * narrow, ~4x-zoomed strip (blurry, title text cut off). Phones get the
- * portrait poster with a slow zoom instead, which also saves mobile data.
- */
 export function shouldLoadHeroVideo() {
-  return !isMobileViewport() && canUseHeroVideo();
+  if (typeof window === "undefined") {
+    return false;
+  }
+
+  const connection = (navigator as Navigator & { connection?: NetworkInformation })
+    .connection;
+
+  return canPlayHeroVideo({
+    prefersReducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)")
+      .matches,
+    saveData: connection?.saveData,
+    effectiveType: connection?.effectiveType,
+    isMobile: isMobileViewport(),
+  });
 }

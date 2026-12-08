@@ -1,52 +1,58 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
-  heroVimeoEmbedUrl,
+  canPlayHeroVideo,
+  getHeroVideoVariant,
   heroVideoRevealSeconds,
-  isHeroVideoPlayerError,
+  heroVideoSources,
   shouldRevealHeroVideo,
 } from "../constants/hero-video";
 
-describe("hero vimeo embed", () => {
-  it("uses a muted looping player without paid background mode", () => {
-    const url = new URL(heroVimeoEmbedUrl);
+describe("hero video sources", () => {
+  it("serves a landscape clip on desktop and a portrait clip on phones", () => {
+    const desktop = heroVideoSources[getHeroVideoVariant(false)];
+    const mobile = heroVideoSources[getHeroVideoVariant(true)];
 
-    assert.equal(url.searchParams.get("background"), null);
-    assert.equal(url.searchParams.get("autoplay"), "1");
-    assert.equal(url.searchParams.get("muted"), "1");
-    assert.equal(url.searchParams.get("loop"), "1");
-    assert.equal(url.searchParams.get("controls"), "0");
-    assert.equal(url.searchParams.get("title"), "0");
+    assert.ok(desktop.width > desktop.height);
+    assert.ok(mobile.height > mobile.width);
   });
 
+  it("self-hosts every clip and poster", () => {
+    for (const source of Object.values(heroVideoSources)) {
+      assert.match(source.video, /^\/videos\/.+\.mp4$/);
+      assert.match(source.poster, /^\/videos\/.+\.webp$/);
+    }
+  });
+});
+
+describe("hero video reveal", () => {
   it("keeps the poster up until playback has actually advanced", () => {
-    assert.equal(shouldRevealHeroVideo({ event: "ready" }), false);
-    assert.equal(shouldRevealHeroVideo({ event: "playing" }), false);
+    assert.equal(shouldRevealHeroVideo(0), false);
+    assert.equal(shouldRevealHeroVideo(heroVideoRevealSeconds - 0.05), false);
+    assert.equal(shouldRevealHeroVideo(heroVideoRevealSeconds), true);
+  });
+});
+
+describe("hero video eligibility", () => {
+  const base = { prefersReducedMotion: false, isMobile: false };
+
+  it("plays on a normal connection", () => {
+    assert.equal(canPlayHeroVideo({ ...base, effectiveType: "4g" }), true);
+    assert.equal(canPlayHeroVideo({ ...base, isMobile: true }), true);
+  });
+
+  it("stays on the poster for reduced motion and data saver", () => {
+    assert.equal(canPlayHeroVideo({ ...base, prefersReducedMotion: true }), false);
+    assert.equal(canPlayHeroVideo({ ...base, saveData: true }), false);
+  });
+
+  it("skips video on 2G everywhere and on 3G phones", () => {
+    assert.equal(canPlayHeroVideo({ ...base, effectiveType: "2g" }), false);
+    assert.equal(canPlayHeroVideo({ ...base, effectiveType: "slow-2g" }), false);
+    assert.equal(canPlayHeroVideo({ ...base, effectiveType: "3g" }), true);
     assert.equal(
-      shouldRevealHeroVideo({
-        event: "timeupdate",
-        data: { seconds: heroVideoRevealSeconds - 0.05 },
-      }),
+      canPlayHeroVideo({ ...base, isMobile: true, effectiveType: "3g" }),
       false,
     );
-    assert.equal(
-      shouldRevealHeroVideo({
-        event: "timeupdate",
-        data: { seconds: heroVideoRevealSeconds },
-      }),
-      true,
-    );
-    assert.equal(
-      shouldRevealHeroVideo({
-        event: "playProgress",
-        data: { seconds: heroVideoRevealSeconds },
-      }),
-      true,
-    );
-  });
-
-  it("treats player errors as a reason to stay on the photo", () => {
-    assert.equal(isHeroVideoPlayerError({ event: "error" }), true);
-    assert.equal(isHeroVideoPlayerError({ event: "playing" }), false);
   });
 });

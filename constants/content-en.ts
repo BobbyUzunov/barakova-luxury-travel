@@ -22,8 +22,7 @@ export const contentEn = {
     scrollLabel: "Continue down",
   },
   imageAlts: {
-    hero: "Bogdana Barakova on a beach with open arms facing the sea",
-    heroVideo: "Background video of beach and sea",
+    hero: "Overwater villas in the Maldives seen from above",
     profileMain: "Portrait of Bogdana Barakova",
     profileSecondary: "Bogdana Barakova, luxury travel consultant",
   },

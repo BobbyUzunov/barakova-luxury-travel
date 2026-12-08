@@ -3,19 +3,14 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import {
-  heroImageMobile,
-} from "../../../constants/images";
-import { heroMobileMaxWidth } from "../../../constants/hero-video";
-import {
-  heroVimeoEmbedUrl,
-  isHeroVideoPlayerError,
+  getHeroVideoVariant,
+  heroMobileMaxWidth,
+  heroVideoSources,
   shouldLoadHeroVideo,
   shouldRevealHeroVideo,
-  type HeroVimeoPlayerMessage,
 } from "../../../constants/hero-video";
 
 const VIDEO_LOAD_TIMEOUT_MS = 12_000;
-const VIMEO_ORIGIN = "https://player.vimeo.com";
 const mobileMediaQuery = `(max-width: ${heroMobileMaxWidth}px)`;
 
 function subscribeToMobileViewport(onStoreChange: () => void) {
@@ -30,59 +25,28 @@ function getMobileViewportSnapshot() {
 
 type HeroBackgroundProps = {
   imageAlt: string;
-  imageSrc: string;
-  videoTitle?: string;
   onVideoActiveChange?: (active: boolean) => void;
 };
 
-function postToVimeoPlayer(
-  iframe: HTMLIFrameElement,
-  method: string,
-  value?: string,
-) {
-  iframe.contentWindow?.postMessage(
-    JSON.stringify(value ? { method, value } : { method }),
-    VIMEO_ORIGIN,
-  );
-}
-
-function configureVimeoPlayer(iframe: HTMLIFrameElement) {
-  postToVimeoPlayer(iframe, "addEventListener", "ready");
-  postToVimeoPlayer(iframe, "addEventListener", "playing");
-  postToVimeoPlayer(iframe, "addEventListener", "timeupdate");
-  postToVimeoPlayer(iframe, "addEventListener", "playProgress");
-  postToVimeoPlayer(iframe, "addEventListener", "error");
-  postToVimeoPlayer(iframe, "play");
-}
-
-function parseVimeoMessage(data: string): HeroVimeoPlayerMessage | null {
-  try {
-    const parsed = JSON.parse(data) as HeroVimeoPlayerMessage;
-    return parsed && typeof parsed === "object" ? parsed : null;
-  } catch {
-    return null;
-  }
-}
-
 export function HeroBackground({
   imageAlt,
-  imageSrc,
-  videoTitle,
   onVideoActiveChange,
 }: HeroBackgroundProps) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const iframeRef = useRef<HTMLIFrameElement>(null);
   const isMobile = useSyncExternalStore(
     subscribeToMobileViewport,
     getMobileViewportSnapshot,
     () => false,
   );
+  const variant = getHeroVideoVariant(isMobile);
+  const source = heroVideoSources[variant];
   const [isVisible, setIsVisible] = useState(false);
   const [loadVideo, setLoadVideo] = useState(false);
-  const [videoPlaying, setVideoPlaying] = useState(false);
-  const [videoFailed, setVideoFailed] = useState(false);
-  const resolvedImageSrc = isMobile ? heroImageMobile : imageSrc;
-  const imageQuality = isMobile ? 72 : 85;
+  // Tracked per variant so a resize across the breakpoint starts clean.
+  const [playingVariant, setPlayingVariant] = useState<string | null>(null);
+  const [failedVariant, setFailedVariant] = useState<string | null>(null);
+  const videoPlaying = playingVariant === variant;
+  const videoFailed = failedVariant === variant;
 
   useEffect(() => {
     const container = containerRef.current;
@@ -105,73 +69,14 @@ export function HeroBackground({
   }, []);
 
   useEffect(() => {
-    if (!isVisible || isMobile || !shouldLoadHeroVideo()) {
+    if (!isVisible || !shouldLoadHeroVideo()) {
       return;
     }
 
-    const preconnect = document.createElement("link");
-    preconnect.rel = "preconnect";
-    preconnect.href = VIMEO_ORIGIN;
-    document.head.appendChild(preconnect);
-
-    let cancelled = false;
-    let frameId: number | undefined;
-
-    const startVideoLoad = () => {
-      if (!cancelled) {
-        setLoadVideo(true);
-      }
-    };
-
-    frameId = window.requestAnimationFrame(() => {
-      frameId = window.requestAnimationFrame(startVideoLoad);
-    });
-
-    return () => {
-      cancelled = true;
-      if (frameId !== undefined) {
-        window.cancelAnimationFrame(frameId);
-      }
-      preconnect.remove();
-    };
-  }, [isMobile, isVisible]);
-
-  useEffect(() => {
-    if (!loadVideo) {
-      return;
-    }
-
-    const onMessage = (event: MessageEvent) => {
-      if (event.origin !== VIMEO_ORIGIN || typeof event.data !== "string") {
-        return;
-      }
-
-      const data = parseVimeoMessage(event.data);
-      if (!data) {
-        return;
-      }
-
-      if (data.event === "ready") {
-        const iframe = iframeRef.current;
-        if (iframe) {
-          configureVimeoPlayer(iframe);
-        }
-      }
-
-      if (isHeroVideoPlayerError(data)) {
-        setVideoPlaying(false);
-        setVideoFailed(true);
-        return;
-      }
-
-      if (shouldRevealHeroVideo(data)) {
-        setVideoPlaying(true);
-      }
-    };
-
-    window.addEventListener("message", onMessage);
-    return () => window.removeEventListener("message", onMessage);
-  }, [loadVideo]);
+    // Let the poster paint first; the clip starts one frame later.
+    const frameId = window.requestAnimationFrame(() => setLoadVideo(true));
+    return () => window.cancelAnimationFrame(frameId);
+  }, [isVisible, isMobile]);
 
   useEffect(() => {
     if (!loadVideo || videoFailed || videoPlaying) {
@@ -179,47 +84,18 @@ export function HeroBackground({
     }
 
     const timeoutId = window.setTimeout(() => {
-      setVideoFailed(true);
+      setFailedVariant(variant);
     }, VIDEO_LOAD_TIMEOUT_MS);
 
     return () => window.clearTimeout(timeoutId);
-  }, [loadVideo, videoFailed, videoPlaying]);
+  }, [loadVideo, variant, videoFailed, videoPlaying]);
 
-  // A desktop window narrowed to phone width drops back to the poster.
-  const showVideo = loadVideo && !videoFailed && !isMobile;
+  const showVideo = loadVideo && !videoFailed;
   const videoActive = showVideo && videoPlaying;
 
   useEffect(() => {
     onVideoActiveChange?.(videoActive);
   }, [onVideoActiveChange, videoActive]);
-
-  useEffect(() => {
-    if (!videoPlaying) {
-      return;
-    }
-
-    const onVisibilityChange = () => {
-      const iframe = iframeRef.current;
-      if (!iframe) {
-        return;
-      }
-
-      postToVimeoPlayer(iframe, document.hidden ? "pause" : "play");
-    };
-
-    document.addEventListener("visibilitychange", onVisibilityChange);
-    return () =>
-      document.removeEventListener("visibilitychange", onVisibilityChange);
-  }, [videoPlaying]);
-
-  const handleIframeLoad = () => {
-    const iframe = iframeRef.current;
-    if (!iframe) {
-      return;
-    }
-
-    configureVimeoPlayer(iframe);
-  };
 
   return (
     <div aria-hidden="true" className="hero-media" ref={containerRef}>
@@ -229,27 +105,32 @@ export function HeroBackground({
         fetchPriority="high"
         fill
         priority
-        quality={imageQuality}
+        quality={isMobile ? 72 : 85}
         sizes="100vw"
-        src={resolvedImageSrc}
+        src={source.poster}
       />
       {showVideo ? (
-        <div
-          className={`hero-video${videoPlaying ? " hero-video--playing" : ""}`}
-        >
-          <iframe
-            allow="autoplay; fullscreen"
-            className="hero-video-iframe"
-            onError={() => {
-              setVideoPlaying(false);
-              setVideoFailed(true);
+        <div className={`hero-video${videoActive ? " hero-video--playing" : ""}`}>
+          <video
+            autoPlay
+            className="hero-video-file"
+            disablePictureInPicture
+            key={variant}
+            loop
+            muted
+            onError={() => setFailedVariant(variant)}
+            onTimeUpdate={(event) => {
+              if (
+                !videoPlaying &&
+                shouldRevealHeroVideo(event.currentTarget.currentTime)
+              ) {
+                setPlayingVariant(variant);
+              }
             }}
-            onLoad={handleIframeLoad}
-            ref={iframeRef}
-            referrerPolicy="strict-origin-when-cross-origin"
-            src={heroVimeoEmbedUrl}
+            playsInline
+            preload="auto"
+            src={source.video}
             tabIndex={-1}
-            title={videoTitle || imageAlt}
           />
         </div>
       ) : null}
