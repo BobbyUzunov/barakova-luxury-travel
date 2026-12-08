@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import {
   type FormEvent,
   useCallback,
@@ -13,6 +14,7 @@ import {
 import type { Locale } from "../../../constants/content";
 import { getSiteContent } from "../../../constants/content-by-locale";
 import { localizedHash } from "../../../constants/i18n";
+import { assistantAvatarImage } from "../../../constants/images";
 import {
   clearChatSession,
   getChatSessionSnapshot,
@@ -554,32 +556,17 @@ export function InquiryAgent({ locale }: InquiryAgentProps) {
           ref={launcherRef}
           type="button"
         >
-          <span aria-hidden="true" className="inquiry-agent-launcher-icon">
-            <svg fill="none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <path
-                d="M12 2.5l1.15 4.2 4.2 1.15-4.2 1.15L12 13.2l-1.15-4.2-4.2-1.15 4.2-1.15L12 2.5Z"
-                fill="currentColor"
-              />
-              <path
-                d="M18.5 12.5l.75 2.75 2.75.75-2.75.75-.75 2.75-.75-2.75-2.75-.75 2.75-.75.75-2.75-2.75-.75 2.75-.75.75-2.75Z"
-                fill="currentColor"
-                opacity="0.9"
-              />
-              <path
-                d="M6.25 14.25l.55 2 2 .55-2 .55-.55 2-.55-2-2-.55 2-.55.55-2 2-.55-.55-2Z"
-                fill="currentColor"
-                opacity="0.75"
-              />
-            </svg>
+          <span aria-hidden="true" className="inquiry-agent-launcher-avatar">
+            <Image
+              alt=""
+              height={96}
+              sizes="96px"
+              src={assistantAvatarImage}
+              width={96}
+            />
           </span>
-          <span className="inquiry-agent-launcher-copy">
-            <span className="inquiry-agent-launcher-title">{copy.launcherLabel}</span>
-            <span className="inquiry-agent-launcher-byline inquiry-agent-launcher-byline--full">
-              {copy.launcherByline}
-            </span>
-            <span className="inquiry-agent-launcher-byline inquiry-agent-launcher-byline--short">
-              {copy.launcherBylineShort}
-            </span>
+          <span aria-hidden="true" className="inquiry-agent-launcher-ai">
+            {copy.launcherShortLabel}
           </span>
         </button>
 

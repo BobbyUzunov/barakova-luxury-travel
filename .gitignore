@@ -10,3 +10,6 @@ node_modules
 coverage
 .tsbuildinfo
 *.tsbuildinfo
+
+# local screenshot/QA scratch
+.tmp-*/

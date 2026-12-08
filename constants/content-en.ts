@@ -121,7 +121,7 @@ export const contentEn = {
       description:
         "One of the most beautiful island destinations in the world.",
       image:
-        "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1200&q=88",
+        "https://images.unsplash.com/photo-1553829176-61484f865ac3?auto=format&fit=crop&w=1200&q=88",
       detail:
         "Seychelles feel naturally elegant and quietly romantic. They are perfect for clients looking for extraordinary beaches, privacy, and a softer island experience away from mass tourism.",
       highlights: [
@@ -130,7 +130,7 @@ export const contentEn = {
         "A beautiful choice for romance and special occasions",
       ],
       gallery: [
-        "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1400&q=88",
+        "https://images.unsplash.com/photo-1626085263072-d503e3dea011?auto=format&fit=crop&w=1400&q=88",
         "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=88",
         "https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=1200&q=88",
       ],
@@ -596,7 +596,7 @@ export const contentEn = {
         reason:
           "Seychelles are the perfect choice for travelers seeking romance, calm, and some of the most beautiful beaches in the world.",
         image:
-          "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1200&q=88",
+          "https://images.unsplash.com/photo-1553829176-61484f865ac3?auto=format&fit=crop&w=1200&q=88",
       },
     ],
   },

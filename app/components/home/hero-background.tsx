@@ -7,18 +7,14 @@ import {
 } from "../../../constants/images";
 import { heroMobileMaxWidth } from "../../../constants/hero-video";
 import {
-  canUseHeroVideo,
-  getHeroVideoLoadDelayMs,
   heroVimeoEmbedUrl,
   isHeroVideoPlayerError,
-  isMobileViewport,
-  shouldLoadHeroVideoOnMobile,
+  shouldLoadHeroVideo,
   shouldRevealHeroVideo,
   type HeroVimeoPlayerMessage,
 } from "../../../constants/hero-video";
 
 const VIDEO_LOAD_TIMEOUT_MS = 12_000;
-const MOBILE_VIDEO_LOAD_TIMEOUT_MS = 8_000;
 const VIMEO_ORIGIN = "https://player.vimeo.com";
 const mobileMediaQuery = `(max-width: ${heroMobileMaxWidth}px)`;
 
@@ -109,7 +105,7 @@ export function HeroBackground({
   }, []);
 
   useEffect(() => {
-    if (!isVisible || !canUseHeroVideo() || !shouldLoadHeroVideoOnMobile()) {
+    if (!isVisible || isMobile || !shouldLoadHeroVideo()) {
       return;
     }
 
@@ -119,8 +115,6 @@ export function HeroBackground({
     document.head.appendChild(preconnect);
 
     let cancelled = false;
-    let idleId: number | undefined;
-    let timeoutId: ReturnType<typeof setTimeout> | undefined;
     let frameId: number | undefined;
 
     const startVideoLoad = () => {
@@ -129,36 +123,18 @@ export function HeroBackground({
       }
     };
 
-    const delayMs = getHeroVideoLoadDelayMs();
-
-    if (delayMs > 0) {
-      if (typeof window.requestIdleCallback === "function") {
-        idleId = window.requestIdleCallback(startVideoLoad, {
-          timeout: delayMs + 500,
-        });
-      } else {
-        timeoutId = setTimeout(startVideoLoad, delayMs);
-      }
-    } else {
-      frameId = window.requestAnimationFrame(() => {
-        window.requestAnimationFrame(startVideoLoad);
-      });
-    }
+    frameId = window.requestAnimationFrame(() => {
+      frameId = window.requestAnimationFrame(startVideoLoad);
+    });
 
     return () => {
       cancelled = true;
-      if (idleId !== undefined) {
-        window.cancelIdleCallback(idleId);
-      }
-      if (timeoutId !== undefined) {
-        clearTimeout(timeoutId);
-      }
       if (frameId !== undefined) {
         window.cancelAnimationFrame(frameId);
       }
       preconnect.remove();
     };
-  }, [isVisible]);
+  }, [isMobile, isVisible]);
 
   useEffect(() => {
     if (!loadVideo) {
@@ -202,20 +178,20 @@ export function HeroBackground({
       return;
     }
 
-    const timeoutMs = isMobileViewport()
-      ? MOBILE_VIDEO_LOAD_TIMEOUT_MS
-      : VIDEO_LOAD_TIMEOUT_MS;
-
     const timeoutId = window.setTimeout(() => {
       setVideoFailed(true);
-    }, timeoutMs);
+    }, VIDEO_LOAD_TIMEOUT_MS);
 
     return () => window.clearTimeout(timeoutId);
   }, [loadVideo, videoFailed, videoPlaying]);
 
+  // A desktop window narrowed to phone width drops back to the poster.
+  const showVideo = loadVideo && !videoFailed && !isMobile;
+  const videoActive = showVideo && videoPlaying;
+
   useEffect(() => {
-    onVideoActiveChange?.(videoPlaying && !videoFailed);
-  }, [onVideoActiveChange, videoFailed, videoPlaying]);
+    onVideoActiveChange?.(videoActive);
+  }, [onVideoActiveChange, videoActive]);
 
   useEffect(() => {
     if (!videoPlaying) {
@@ -245,22 +221,16 @@ export function HeroBackground({
     configureVimeoPlayer(iframe);
   };
 
-  const showVideo = loadVideo && !videoFailed;
-
   return (
     <div aria-hidden="true" className="hero-media" ref={containerRef}>
       <Image
         alt={imageAlt}
-        className={`hero-image${videoPlaying ? " hero-image--video-ready" : ""}`}
+        className={`hero-image${videoActive ? " hero-image--video-ready" : ""}`}
         fetchPriority="high"
         fill
         priority
         quality={imageQuality}
-        sizes={
-          isMobile
-            ? `(max-width: ${heroMobileMaxWidth}px) 100vw, 100vw`
-            : "100vw"
-        }
+        sizes="100vw"
         src={resolvedImageSrc}
       />
       {showVideo ? (

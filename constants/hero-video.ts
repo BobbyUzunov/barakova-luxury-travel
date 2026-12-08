@@ -90,29 +90,11 @@ export function canUseHeroVideo() {
   return true;
 }
 
-export function getHeroVideoLoadDelayMs() {
-  return isMobileViewport() ? 1200 : 0;
-}
-
-export function shouldLoadHeroVideoOnMobile() {
-  if (!isMobileViewport()) {
-    return true;
-  }
-
-  const connection = (navigator as Navigator & { connection?: NetworkInformation })
-    .connection;
-
-  if (connection?.saveData) {
-    return false;
-  }
-
-  if (
-    connection?.effectiveType === "2g" ||
-    connection?.effectiveType === "slow-2g" ||
-    connection?.effectiveType === "3g"
-  ) {
-    return false;
-  }
-
-  return true;
+/**
+ * The clip is 16:9 landscape; on a portrait phone it would be cropped to a
+ * narrow, ~4x-zoomed strip (blurry, title text cut off). Phones get the
+ * portrait poster with a slow zoom instead, which also saves mobile data.
+ */
+export function shouldLoadHeroVideo() {
+  return !isMobileViewport() && canUseHeroVideo();
 }

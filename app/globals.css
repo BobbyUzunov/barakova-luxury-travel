@@ -442,6 +442,47 @@ h2 {
   }
 }
 
+/*
+  Phones show the portrait poster instead of the landscape video,
+  with a slow cinematic push-in so the hero still feels alive.
+*/
+@media (max-width: 767px) {
+  .hero-image {
+    object-position: 50% 80%;
+    transform-origin: 50% 78%;
+  }
+
+  .hero-section .hero-soft-overlay {
+    background: transparent;
+  }
+
+  .hero-section .hero-gradient-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(248, 243, 236, 0.38),
+      rgba(248, 243, 236, 0) 26%,
+      rgba(248, 243, 236, 0) 70%,
+      rgba(248, 243, 236, 0.32)
+    );
+  }
+}
+
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  .hero-image {
+    animation: hero-ken-burns 22s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+}
+
+@keyframes hero-ken-burns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.14) translate3d(0, -1.5%, 0);
+  }
+}
+
 .hero-image--video-ready {
   opacity: 0;
 }
@@ -2273,6 +2314,8 @@ h2 {
 }
 
 .site-footer {
+  /* Keep the legal links clear of the fixed AI assistant launcher. */
+  padding-bottom: calc(6.5rem + var(--safe-bottom));
   background:
     linear-gradient(180deg, rgba(248, 243, 236, 0), rgba(248, 243, 236, 0.82)),
     var(--ivory);
@@ -3308,10 +3351,6 @@ h2 {
     display: none;
   }
 
-  .site-footer {
-    padding-bottom: calc(5.25rem + var(--safe-bottom));
-  }
-
   .destination-modal-backdrop {
     align-items: stretch;
     padding:
@@ -3574,30 +3613,25 @@ h2 {
 }
 
 .inquiry-agent-launcher {
+  --inquiry-launcher-size: 5.5rem;
   position: relative;
   z-index: 1;
   pointer-events: auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  min-height: 3rem;
-  max-width: 100%;
-  padding: 0.72rem 1rem 0.72rem 0.72rem;
-  border: 1px solid rgba(122, 102, 82, 0.2);
-  border-radius: 999px;
-  background:
-    linear-gradient(135deg, rgba(255, 252, 247, 0.98), rgba(248, 241, 232, 0.98)),
-    linear-gradient(135deg, rgba(143, 115, 88, 0.14), rgba(201, 169, 141, 0.08));
-  color: var(--charcoal);
-  box-shadow: 0 18px 42px rgba(122, 102, 82, 0.18);
-  backdrop-filter: blur(10px);
-  font-size: 0.92rem;
-  font-weight: 700;
+  display: grid;
+  place-items: center;
+  width: var(--inquiry-launcher-size);
+  height: var(--inquiry-launcher-size);
+  padding: 3px;
+  border: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #d8bd86, #a8865a);
+  box-shadow: 0 14px 34px rgba(74, 58, 42, 0.28);
   touch-action: manipulation;
   transition:
     opacity 220ms cubic-bezier(0.22, 1, 0.36, 1),
     visibility 0s linear 0s,
-    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .inquiry-agent-launcher.is-chat-open {
@@ -3613,53 +3647,63 @@ h2 {
 
 .inquiry-agent-launcher:hover {
   transform: translateY(-2px);
-  box-shadow: 0 24px 52px rgba(122, 102, 82, 0.24);
+  box-shadow: 0 20px 44px rgba(74, 58, 42, 0.34);
 }
 
-.inquiry-agent-launcher-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #b99678, #7f6348);
-  color: #fffaf3;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+.inquiry-agent-launcher-avatar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 2px solid #fffaf3;
+  border-radius: 50%;
+  background: var(--ivory);
 }
 
-.inquiry-agent-launcher-icon svg {
-  width: 1.1rem;
-  height: 1.1rem;
+.inquiry-agent-launcher-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: 50% 85%;
+  transition: transform 180ms ease-out;
 }
 
-.inquiry-agent-launcher-copy {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.12rem;
-  min-width: 0;
-  line-height: 1.1;
-  text-align: left;
+.inquiry-agent-launcher:hover .inquiry-agent-launcher-avatar img,
+.inquiry-agent-launcher:focus-visible .inquiry-agent-launcher-avatar img {
+  transform: translateY(-2px) rotate(-8deg);
 }
 
-.inquiry-agent-launcher-title {
-  font-size: 0.92rem;
-  font-weight: 700;
-  line-height: 1.15;
+.inquiry-agent-launcher-ai {
+  position: absolute;
+  right: -0.3rem;
+  bottom: -0.1rem;
+  padding: 0.14rem 0.42rem 0.18rem;
+  border: 1px solid #fffaf3;
+  border-radius: 0.5rem;
+  background: linear-gradient(135deg, #d8bd86, #a8865a);
+  color: #2d2a26;
+  box-shadow: 0 0.14rem 0.4rem rgba(45, 42, 38, 0.22);
+  font: 700 1rem/1 Georgia, "Times New Roman", serif;
 }
 
-.inquiry-agent-launcher-byline {
-  color: rgba(45, 42, 38, 0.62);
-  font-size: 0.68rem;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: 0.01em;
+@media (prefers-reduced-motion: no-preference) {
+  .inquiry-agent-launcher:not(.is-chat-open) .inquiry-agent-launcher-avatar img {
+    animation: inquiry-avatar-greet 750ms ease-in-out 900ms 2;
+  }
 }
 
-.inquiry-agent-launcher-byline--short {
-  display: none;
+@keyframes inquiry-avatar-greet {
+  0%,
+  100% {
+    transform: none;
+  }
+  45% {
+    transform: translateY(-2px) rotate(-10deg);
+  }
+  72% {
+    transform: rotate(5deg);
+  }
 }
 
 .inquiry-agent-ai-badge {
@@ -4023,6 +4067,10 @@ h2 {
 }
 
 @media (min-width: 768px) {
+  .site-footer {
+    padding-bottom: calc(8rem + var(--safe-bottom));
+  }
+
   .inquiry-agent-shell {
     bottom: 1.5rem;
     max-width: min(
@@ -4067,34 +4115,11 @@ h2 {
   }
 
   .inquiry-agent-launcher {
-    max-width: min(
-      13.5rem,
-      calc(100vw - 5.75rem - var(--safe-left) - var(--safe-right))
-    );
-    min-width: 0;
-    justify-content: flex-start;
-    padding: 0.5rem 0.7rem 0.5rem 0.5rem;
+    --inquiry-launcher-size: 4.5rem;
   }
 
-  .inquiry-agent-launcher-copy {
-    align-items: flex-start;
-  }
-
-  .inquiry-agent-launcher-title {
-    font-size: 0.8rem;
-  }
-
-  .inquiry-agent-launcher-byline {
-    font-size: 0.58rem;
-    line-height: 1.2;
-  }
-
-  .inquiry-agent-launcher-byline--full {
-    display: none;
-  }
-
-  .inquiry-agent-launcher-byline--short {
-    display: block;
+  .inquiry-agent-launcher-ai {
+    font-size: 0.85rem;
   }
 
   /*

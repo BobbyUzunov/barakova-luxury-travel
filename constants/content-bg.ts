@@ -121,7 +121,7 @@ export const contentBg = {
       description:
         "Една от най-красивите островни дестинации в света.",
       image:
-        "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1200&q=88",
+        "https://images.unsplash.com/photo-1553829176-61484f865ac3?auto=format&fit=crop&w=1200&q=88",
       detail:
         "Сейшелите носят усещане за естествена, тиха елегантност. Дестинацията е подходяща за двойки и пътешественици, които търсят романтика, впечатляващи плажове и островна атмосфера без излишна показност.",
       highlights: [
@@ -130,7 +130,7 @@ export const contentBg = {
         "Подходящи за романтични и специални поводи",
       ],
       gallery: [
-        "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1400&q=88",
+        "https://images.unsplash.com/photo-1626085263072-d503e3dea011?auto=format&fit=crop&w=1400&q=88",
         "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=88",
         "https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=1200&q=88",
       ],
@@ -596,7 +596,7 @@ export const contentBg = {
         reason:
           "Сейшелите са идеалният избор за хора, които търсят романтика, спокойствие и едни от най-красивите плажове в света.",
         image:
-          "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1200&q=88",
+          "https://images.unsplash.com/photo-1553829176-61484f865ac3?auto=format&fit=crop&w=1200&q=88",
       },
     ],
   },
