@@ -478,21 +478,15 @@ h2 {
   opacity: 0;
 }
 
+/* The clip stays rendered under the poster; the poster fades out once it
+   plays. Never hide it with visibility/opacity: Safari won't autoplay a
+   video it considers invisible, so it would never start. */
 .hero-video {
   position: absolute;
   inset: 0;
   z-index: 1;
   overflow: hidden;
-  opacity: 0;
   pointer-events: none;
-  visibility: hidden;
-  transition: opacity 500ms ease;
-}
-
-.hero-video--playing {
-  z-index: 3;
-  opacity: 1;
-  visibility: visible;
 }
 
 .hero-video-file {

@@ -10,7 +10,6 @@ import {
   shouldRevealHeroVideo,
 } from "../../../constants/hero-video";
 
-const VIDEO_LOAD_TIMEOUT_MS = 12_000;
 const mobileMediaQuery = `(max-width: ${heroMobileMaxWidth}px)`;
 
 function subscribeToMobileViewport(onStoreChange: () => void) {
@@ -33,6 +32,7 @@ export function HeroBackground({
   onVideoActiveChange,
 }: HeroBackgroundProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const isMobile = useSyncExternalStore(
     subscribeToMobileViewport,
     getMobileViewportSnapshot,
@@ -78,16 +78,42 @@ export function HeroBackground({
     return () => window.cancelAnimationFrame(frameId);
   }, [isVisible, isMobile]);
 
+  // No load timeout: on a slow phone network the clip may need more than a
+  // few seconds, and the poster simply stays up until playback advances.
+  // Safari (iOS Low Power Mode, some autoplay settings) can refuse autoplay;
+  // then the first tap or scroll — a user gesture — starts the clip.
   useEffect(() => {
     if (!loadVideo || videoFailed || videoPlaying) {
       return;
     }
 
-    const timeoutId = window.setTimeout(() => {
-      setFailedVariant(variant);
-    }, VIDEO_LOAD_TIMEOUT_MS);
+    const video = videoRef.current;
+    if (!video) {
+      return;
+    }
 
-    return () => window.clearTimeout(timeoutId);
+    // React sets `muted` as a property only; iOS checks the attribute too.
+    video.muted = true;
+    video.defaultMuted = true;
+    video.setAttribute("muted", "");
+    video.setAttribute("playsinline", "");
+
+    const tryPlay = () => {
+      video.play().catch(() => {
+        // Autoplay refused; wait for a user gesture below.
+      });
+    };
+
+    tryPlay();
+
+    const gestureEvents = ["touchstart", "pointerdown", "scroll", "keydown"];
+    gestureEvents.forEach((name) =>
+      window.addEventListener(name, tryPlay, { once: true, passive: true }),
+    );
+
+    return () => {
+      gestureEvents.forEach((name) => window.removeEventListener(name, tryPlay));
+    };
   }, [loadVideo, variant, videoFailed, videoPlaying]);
 
   const showVideo = loadVideo && !videoFailed;
@@ -110,7 +136,7 @@ export function HeroBackground({
         src={source.poster}
       />
       {showVideo ? (
-        <div className={`hero-video${videoActive ? " hero-video--playing" : ""}`}>
+        <div className="hero-video">
           <video
             autoPlay
             className="hero-video-file"
@@ -129,6 +155,7 @@ export function HeroBackground({
             }}
             playsInline
             preload="auto"
+            ref={videoRef}
             src={source.video}
             tabIndex={-1}
           />
