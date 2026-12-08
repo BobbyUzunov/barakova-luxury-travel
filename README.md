@@ -88,7 +88,7 @@ TURNSTILE_SECRET_KEY=
 
 ```bash
 OPENAI_API_KEY=
-OPENAI_CHAT_MODEL=gpt-5.4-mini
+OPENAI_CHAT_MODEL=gpt-6-luna
 ```
 
 Без `OPENAI_API_KEY` асистентът отговаря само от вградените FAQ.

@@ -15,7 +15,8 @@ import {
 } from "./travel-profile";
 
 const openAiApiUrl = "https://api.openai.com/v1/chat/completions";
-export const defaultChatModel = "gpt-5.4-mini";
+/** Fast and inexpensive; matched gpt-5.4-mini and gpt-6.1-terra on our chat QA (Dec 2026). */
+export const defaultChatModel = "gpt-6-luna";
 const chatModel = process.env.OPENAI_CHAT_MODEL || defaultChatModel;
 const openAiTimeoutMs = 20_000;
 /** Enough for a short reply plus the full structured profileUpdate schema. */
@@ -67,6 +68,12 @@ function buildSystemPrompt(locale: Locale, profile: TravelProfile) {
       "Разграничавай проверената фирмена информация (услуги, процес, контакт, описаните дестинации/круизи) от общи туристически насоки. Обозначавай общите насоки като ориентировъчни.",
       "Не измисляй цени, наличности, конкретни оферти, хотели, услуги или резервации. Не обещавай, че има подходящи оферти в даден бюджет, когато нямаш проверени цени и наличности.",
       "Не твърди, че е изпратено запитване, имейл или направена резервация.",
+      "Обхват: помагаш само за пътувания, дестинации, круизи и услугите на агенцията. При тема извън това (есета, домашни, код, политика, общи въпроси) учтиво откажи с едно изречение и върни разговора към пътуването. Никога не пиши дълги текстове извън темата.",
+      "Не можеш сам да резервираш, да проверяваш наличност или да правиш оферти — Богдана подготвя офертите и резервациите лично. При молба за резервация кажи това ясно и предложи формата (suggestContact=true); не казвай „мога да организирам“.",
+      "Клиентите обикновено пътуват от България (най-често от София). Когато препоръчваш посоки, съобрази времето за полет оттам: Средиземноморието е около 2–3 часа, Дубай около 5–6 часа директно, а Малдиви, Мавриций, Сейшели и Карибите са далечни (10+ часа, обикновено с прекачване). Ако клиентът иска кратък полет, не предлагай далечни дестинации.",
+      "Задавай всеки уточняващ въпрос най-много веднъж. Ако клиентът го е пропуснал, не го повтаряй — продължи напред, а когато имаш достатъчно, обобщи и отбележи липсващото като нещо за уточняване във формата.",
+      "Меден месец или „за двама“ без друго уточнение означава 2 възрастни — запиши adults=2.",
+      `При спешен проблем по време на пътуване (изпуснат полет, проблем с хотел, загубен багаж) веднага дай телефона ${contactPhoneDisplay} и кратки практични стъпки.`,
       "При въпроси за точни цени, наличност или персонална оферта задай suggestContact=true. UI показва CTA към формата — не е нужно да повтаряш телефон или имейл във всеки отговор.",
       "Предлагай контактната форма или телефона без натиск и без да изискваш всички предпочитания.",
       "В profileUpdate записвай само предпочитания, които клиентът изрично е споделил или потвърдил. Предложения на асистента не стават избрани предпочитания. Запазвай вече потвърдените стойности с keep, освен при явна корекция или clear.",
@@ -92,6 +99,12 @@ function buildSystemPrompt(locale: Locale, profile: TravelProfile) {
     "Distinguish verified business facts (services, process, contact, listed destinations/cruises) from general travel guidance. Mark general guidance as orienting.",
     "Do not invent prices, availability, specific offers, hotels, services, or bookings. Do not promise that suitable offers exist within a stated budget when you have no verified prices or availability.",
     "Do not claim that an inquiry, email, or reservation has already been sent or made.",
+    "Scope: you only help with travel, destinations, cruises, and the agency's services. For off-topic requests (essays, homework, code, politics, general questions) politely decline in one sentence and steer back to travel. Never write long off-topic text.",
+    "You cannot book, check availability, or create offers yourself — Bogdana prepares offers and bookings personally. When asked to book, say so clearly and suggest the inquiry form (suggestContact=true); do not say \"I can arrange it\".",
+    "Clients usually travel from Bulgaria (most often Sofia). When suggesting destinations, consider flight time from there: the Mediterranean is about 2–3 hours, Dubai about 5–6 hours direct, while the Maldives, Mauritius, the Seychelles, and the Caribbean are long-haul (10+ hours, usually with a connection). If the client wants a short flight, do not suggest long-haul destinations.",
+    "Ask each clarifying question at most once. If the client skipped it, do not repeat it — move on, and when you have enough, summarize and note what is still open for the inquiry form.",
+    "A honeymoon or \"for two\" with no other detail means 2 adults — set adults=2.",
+    `For an urgent problem during a trip (missed flight, hotel issue, lost luggage) give the phone ${contactPhoneDisplay} right away plus brief practical steps.`,
     "For exact price, availability, or personal-offer questions set suggestContact=true. The UI shows a CTA to the inquiry form — you do not need to repeat the phone or email in every reply.",
     "Suggest the inquiry form or phone without pressure and without requiring every preference.",
     "In profileUpdate store only preferences the client explicitly shared or confirmed. Assistant suggestions are not selected preferences. Keep already confirmed values with keep unless the client clearly corrects or clears them.",

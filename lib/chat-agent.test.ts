@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
+import { contactPhoneDisplay } from "../constants/site";
 import {
   buildOpenAiChatRequestBody,
   chatMaxCompletionTokens,
@@ -25,7 +26,7 @@ afterEach(() => {
   }
 });
 
-describe("chat agent request shape for gpt-5.4-mini", () => {
+describe("chat agent request shape for the default model", () => {
   it("uses reasoning_effort none, max_completion_tokens, and no temperature", () => {
     const body = buildOpenAiChatRequestBody({
       locale: "bg",
@@ -35,7 +36,7 @@ describe("chat agent request shape for gpt-5.4-mini", () => {
       model: defaultChatModel,
     });
 
-    assert.equal(body.model, "gpt-5.4-mini");
+    assert.equal(body.model, "gpt-6-luna");
     assert.equal(body.reasoning_effort, chatReasoningEffort);
     assert.equal(body.reasoning_effort, "none");
     assert.equal(body.max_completion_tokens, chatMaxCompletionTokens);
@@ -104,6 +105,39 @@ describe("chat agent request shape for gpt-5.4-mini", () => {
     assert.match(en, /under 9/);
     assert.match(en, /7 nights/);
     assert.match(en, /do not promise|no verified/i);
+  });
+
+  it("keeps the agent on travel, honest about bookings, and aware of flight times", () => {
+    const prompts = (["bg", "en"] as const).map(
+      (locale) =>
+        buildOpenAiChatRequestBody({
+          locale,
+          message: "test",
+          history: [],
+          profile: createEmptyTravelProfile(locale),
+        }).messages[0].content,
+    );
+    const [bg, en] = prompts;
+
+    // Off-topic requests are declined instead of answered at our expense.
+    assert.match(bg, /Обхват: помагаш само за пътувания/);
+    assert.match(en, /Scope: you only help with travel/);
+    // The assistant never claims it can book; Bogdana does.
+    assert.match(bg, /Богдана подготвя офертите и резервациите лично/);
+    assert.match(en, /Bogdana prepares offers and bookings personally/);
+    // Clients fly from Bulgaria; long-haul is not "a short flight".
+    assert.match(bg, /от България/);
+    assert.match(en, /from Bulgaria/);
+    // Each clarifying question is asked once; honeymoon means 2 adults.
+    assert.match(bg, /най-много веднъж/);
+    assert.match(en, /at most once/);
+    assert.match(bg, /adults=2/);
+    assert.match(en, /adults=2/);
+    // Urgent in-trip problems get the real phone number, not a placeholder.
+    for (const prompt of prompts) {
+      assert.ok(prompt.includes(contactPhoneDisplay));
+      assert.ok(!prompt.includes("${contactPhoneDisplay}"));
+    }
   });
 });
 
