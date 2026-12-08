@@ -18,6 +18,7 @@ export const contentEn = {
   headerCta: "Send inquiry",
   hero: {
     title: "Your dream escape, planned down to the finest detail",
+    ctaLabel: "Request a consultation",
     phoneLinkLabel: "Call now",
     scrollLabel: "Continue down",
   },
@@ -95,9 +96,20 @@ export const contentEn = {
     title: "Luxury destinations around the world",
     viewAllLabel: "View all destinations",
   },
+  destinationFilters: {
+    groupLabel: "Filter by type of trip",
+    all: "All",
+    categories: {
+      islands: "Islands & beaches",
+      cities: "Cities & culture",
+      europe: "Europe",
+    },
+    resultsLabel: "Destinations shown: {count}",
+  },
   destinations: [
     {
       name: "Maldives",
+      category: "islands",
       description:
         "Overwater villas, serenity, and a complete feeling of luxury.",
       image:
@@ -117,6 +129,7 @@ export const contentEn = {
     },
     {
       name: "Seychelles",
+      category: "islands",
       description:
         "One of the most beautiful island destinations in the world.",
       image:
@@ -136,6 +149,7 @@ export const contentEn = {
     },
     {
       name: "Japan",
+      category: "cities",
       description:
         "Elegant culture, modern cities, temples, and exceptional cuisine.",
       image:
@@ -155,6 +169,7 @@ export const contentEn = {
     },
     {
       name: "Mauritius",
+      category: "islands",
       description:
         "A perfect combination of relaxation and premium service.",
       image:
@@ -174,6 +189,7 @@ export const contentEn = {
     },
     {
       name: "Zanzibar",
+      category: "islands",
       description:
         "Tropical beaches and an authentic island atmosphere.",
       image:
@@ -193,6 +209,7 @@ export const contentEn = {
     },
     {
       name: "Sicily",
+      category: "europe",
       description:
         "Mediterranean charm, beautiful coasts, history, and Italian cuisine.",
       image:
@@ -212,6 +229,7 @@ export const contentEn = {
     },
     {
       name: "Dubai",
+      category: "cities",
       description:
         "Modern luxury, impressive architecture, and world-class hotels.",
       image:
@@ -231,6 +249,7 @@ export const contentEn = {
     },
     {
       name: "China",
+      category: "cities",
       description:
         "Imperial history, modern megacities, and unforgettable views.",
       image:
@@ -250,6 +269,7 @@ export const contentEn = {
     },
     {
       name: "Dominican Republic",
+      category: "islands",
       description:
         "Caribbean beaches, palms, warm ocean, and resort relaxation.",
       image:
@@ -269,6 +289,7 @@ export const contentEn = {
     },
     {
       name: "Singapore",
+      category: "cities",
       description:
         "Futuristic architecture, lush gardens, fine dining, and flawless order.",
       image:
@@ -288,6 +309,7 @@ export const contentEn = {
     },
     {
       name: "USA",
+      category: "cities",
       description:
         "Iconic cities, road trips, nature, and premium experiences.",
       image:
@@ -307,6 +329,7 @@ export const contentEn = {
     },
     {
       name: "Mexico",
+      category: "islands",
       description:
         "Caribbean sea, boutique resorts, culture, and vibrant gastronomy.",
       image:
@@ -648,13 +671,7 @@ export const contentEn = {
     title: "Request your private consultation",
     subtitle:
       "Share what you are looking for and receive carefully selected ideas for your next journey.",
-    trustTitle: "Why send an inquiry?",
-    trustItems: [
-      "Personal approach",
-      "Selected proposals",
-      "Time saved",
-      "Attention to every detail",
-    ],
+    signature: "Bogdana Barakova",
     phoneCallout: {
       title: "Prefer a direct conversation?",
       lead: "Reach us at",
@@ -676,6 +693,7 @@ export const contentEn = {
       message: "Briefly tell us what you are looking for...",
     },
     dateHelp: "Dates are optional. Choose them from the calendar.",
+    detailsToggle: "+ Add destination, dates and budget (optional)",
     requiredMark: "*",
     submit: "Request a Private Consultation",
     submitting: "Sending...",

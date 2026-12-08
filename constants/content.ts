@@ -1,3 +1,5 @@
+import type { DestinationCategory } from "./destination-categories";
+
 export type Locale = "bg" | "en";
 
 export type NavItem = {
@@ -17,6 +19,19 @@ export type Destination = {
   detail: string;
   highlights: string[];
   gallery: string[];
+};
+
+export type TripDestination = Destination & {
+  category: DestinationCategory;
+};
+
+export type DestinationFilterCopy = {
+  /** Accessible name of the chip group. */
+  groupLabel: string;
+  all: string;
+  categories: Record<DestinationCategory, string>;
+  /** Announced to screen readers; {count} is replaced. */
+  resultsLabel: string;
 };
 
 export type BlogPost = {
@@ -53,6 +68,7 @@ export type SiteContent = {
   headerCta: string;
   hero: {
     title: string;
+    ctaLabel: string;
     phoneLinkLabel: string;
     scrollLabel: string;
   };
@@ -69,7 +85,8 @@ export type SiteContent = {
     description: string;
   }>;
   destinationsSection: SectionIntro;
-  destinations: Destination[];
+  destinationFilters: DestinationFilterCopy;
+  destinations: TripDestination[];
   cruisesSection: SectionIntro;
   cruises: Destination[];
   destinationModal: {
@@ -147,8 +164,8 @@ export type SiteContent = {
     eyebrow: string;
     title: string;
     subtitle: string;
-    trustTitle: string;
-    trustItems: string[];
+    /** Shown under Bogdana's portrait next to the form. */
+    signature: string;
     phoneCallout: {
       title: string;
       lead: string;
@@ -170,6 +187,7 @@ export type SiteContent = {
       message: string;
     };
     dateHelp: string;
+    detailsToggle: string;
     requiredMark: string;
     submit: string;
     submitting: string;

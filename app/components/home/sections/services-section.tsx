@@ -14,11 +14,11 @@ export function ServicesSection({ content }: ServicesSectionProps) {
       <div className="services-grid">
         {content.services.map((service, index) => (
           <article
-            className="lux-card animate-soft-in"
+            className="service-item animate-soft-in"
             style={{ animationDelay: `${index * 70}ms` }}
             key={service.title}
           >
-            <span className="card-number">
+            <span className="service-number">
               {String(index + 1).padStart(2, "0")}
             </span>
             <h3>{service.title}</h3>

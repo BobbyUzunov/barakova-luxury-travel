@@ -9,7 +9,9 @@ import {
   useRef,
   useState,
 } from "react";
+import Image from "next/image";
 import type { Locale, SiteContent } from "../../../constants/content";
+import { profileSecondaryImage } from "../../../constants/images";
 import {
   contactPhoneDisplay,
   contactPhoneHref,
@@ -193,6 +195,20 @@ export function ContactSection({ content, locale }: ContactSectionProps) {
     });
   }, [tryConsumeDraft]);
 
+  const tripDetailsId = useId();
+  const [tripDetailsOpen, setTripDetailsOpen] = useState(false);
+  const showTripDetails =
+    tripDetailsOpen ||
+    formValues.datesFlexible ||
+    Boolean(formErrors.travelStartDate || formErrors.travelEndDate) ||
+    [
+      formValues.destination,
+      formValues.travelStartDate,
+      formValues.travelEndDate,
+      formValues.travelers,
+      formValues.budget,
+    ].some((value) => value.trim() !== "");
+
   const validateForm = () => {
     const nextErrors: ContactFormErrors = {};
 
@@ -354,17 +370,18 @@ export function ContactSection({ content, locale }: ContactSectionProps) {
           <h2>{content.contact.title}</h2>
           <p>{content.contact.subtitle}</p>
 
-          <div className="contact-trust-card">
-            <h3>{content.contact.trustTitle}</h3>
-            <div className="contact-trust-grid">
-              {content.contact.trustItems.map((item) => (
-                <div className="contact-trust-item" key={item}>
-                  <span>✓</span>
-                  <p>{item}</p>
-                </div>
-              ))}
+          <figure className="contact-portrait">
+            <div className="contact-portrait-image">
+              <Image
+                alt={content.imageAlts.profileSecondary}
+                fill
+                sizes="(min-width: 1024px) 22rem, 90vw"
+                src={profileSecondaryImage}
+              />
             </div>
-          </div>
+            <blockquote>{content.about.mission}</blockquote>
+            <figcaption>— {content.contact.signature}</figcaption>
+          </figure>
         </div>
 
         <div className="contact-form-shell">
@@ -493,7 +510,7 @@ export function ContactSection({ content, locale }: ContactSectionProps) {
                   )}
                 </label>
 
-                <label>
+                <label className="form-grid-wide">
                   <span>
                     {content.contact.fields.phone} {requiredLabel}
                   </span>
@@ -515,108 +532,6 @@ export function ContactSection({ content, locale }: ContactSectionProps) {
                   )}
                 </label>
 
-                <label>
-                  <span>{content.contact.fields.destination}</span>
-                  <input
-                    name="destination"
-                    onChange={(event) =>
-                      updateFormValue("destination", event.target.value)
-                    }
-                    type="text"
-                    value={formValues.destination}
-                  />
-                </label>
-
-                <label>
-                  <span>{content.contact.fields.travelStartDate}</span>
-                  <input
-                    aria-describedby={
-                      formErrors.travelStartDate
-                        ? `${dateHelpId} ${startDateErrorId}`
-                        : dateHelpId
-                    }
-                    aria-invalid={Boolean(formErrors.travelStartDate)}
-                    className="contact-date-input"
-                    min={minStartDate}
-                    name="travelStartDate"
-                    onChange={(event) =>
-                      updateFormValue("travelStartDate", event.target.value)
-                    }
-                    type="date"
-                    value={formValues.travelStartDate}
-                  />
-                  {formErrors.travelStartDate && (
-                    <small id={startDateErrorId}>
-                      {formErrors.travelStartDate}
-                    </small>
-                  )}
-                </label>
-
-                <label>
-                  <span>{content.contact.fields.travelEndDate}</span>
-                  <input
-                    aria-describedby={
-                      formErrors.travelEndDate
-                        ? `${dateHelpId} ${endDateErrorId}`
-                        : dateHelpId
-                    }
-                    aria-invalid={Boolean(formErrors.travelEndDate)}
-                    className="contact-date-input"
-                    min={formValues.travelStartDate || minStartDate}
-                    name="travelEndDate"
-                    onChange={(event) =>
-                      updateFormValue("travelEndDate", event.target.value)
-                    }
-                    type="date"
-                    value={formValues.travelEndDate}
-                  />
-                  {formErrors.travelEndDate && (
-                    <small id={endDateErrorId}>{formErrors.travelEndDate}</small>
-                  )}
-                </label>
-
-                <label className="form-grid-wide contact-dates-flexible">
-                  <span className="contact-checkbox-row">
-                    <input
-                      checked={formValues.datesFlexible}
-                      name="datesFlexible"
-                      onChange={(event) =>
-                        updateFormValue("datesFlexible", event.target.checked)
-                      }
-                      type="checkbox"
-                    />
-                    <span>{content.contact.fields.datesFlexible}</span>
-                  </span>
-                </label>
-
-                <p className="form-grid-wide contact-date-help" id={dateHelpId}>
-                  {content.contact.dateHelp}
-                </p>
-
-                <label>
-                  <span>{content.contact.fields.travelers}</span>
-                  <input
-                    min="1"
-                    name="travelers"
-                    onChange={(event) =>
-                      updateFormValue("travelers", event.target.value)
-                    }
-                    type="number"
-                    value={formValues.travelers}
-                  />
-                </label>
-
-                <label className="form-grid-wide">
-                  <span>{content.contact.fields.budget}</span>
-                  <input
-                    name="budget"
-                    onChange={(event) =>
-                      updateFormValue("budget", event.target.value)
-                    }
-                    type="text"
-                    value={formValues.budget}
-                  />
-                </label>
               </div>
 
               <label className="form-message">
@@ -640,6 +555,123 @@ export function ContactSection({ content, locale }: ContactSectionProps) {
                   <small id={messageErrorId}>{formErrors.message}</small>
                 )}
               </label>
+
+              {showTripDetails ? (
+                <div className="form-grid contact-trip-details" id={tripDetailsId}>
+                <label>
+                    <span>{content.contact.fields.destination}</span>
+                    <input
+                      name="destination"
+                      onChange={(event) =>
+                        updateFormValue("destination", event.target.value)
+                      }
+                      type="text"
+                      value={formValues.destination}
+                    />
+                  </label>
+  
+                  <label>
+                    <span>{content.contact.fields.travelStartDate}</span>
+                    <input
+                      aria-describedby={
+                        formErrors.travelStartDate
+                          ? `${dateHelpId} ${startDateErrorId}`
+                          : dateHelpId
+                      }
+                      aria-invalid={Boolean(formErrors.travelStartDate)}
+                      className="contact-date-input"
+                      min={minStartDate}
+                      name="travelStartDate"
+                      onChange={(event) =>
+                        updateFormValue("travelStartDate", event.target.value)
+                      }
+                      type="date"
+                      value={formValues.travelStartDate}
+                    />
+                    {formErrors.travelStartDate && (
+                      <small id={startDateErrorId}>
+                        {formErrors.travelStartDate}
+                      </small>
+                    )}
+                  </label>
+  
+                  <label>
+                    <span>{content.contact.fields.travelEndDate}</span>
+                    <input
+                      aria-describedby={
+                        formErrors.travelEndDate
+                          ? `${dateHelpId} ${endDateErrorId}`
+                          : dateHelpId
+                      }
+                      aria-invalid={Boolean(formErrors.travelEndDate)}
+                      className="contact-date-input"
+                      min={formValues.travelStartDate || minStartDate}
+                      name="travelEndDate"
+                      onChange={(event) =>
+                        updateFormValue("travelEndDate", event.target.value)
+                      }
+                      type="date"
+                      value={formValues.travelEndDate}
+                    />
+                    {formErrors.travelEndDate && (
+                      <small id={endDateErrorId}>{formErrors.travelEndDate}</small>
+                    )}
+                  </label>
+  
+                  <label className="form-grid-wide contact-dates-flexible">
+                    <span className="contact-checkbox-row">
+                      <input
+                        checked={formValues.datesFlexible}
+                        name="datesFlexible"
+                        onChange={(event) =>
+                          updateFormValue("datesFlexible", event.target.checked)
+                        }
+                        type="checkbox"
+                      />
+                      <span>{content.contact.fields.datesFlexible}</span>
+                    </span>
+                  </label>
+  
+                  <p className="form-grid-wide contact-date-help" id={dateHelpId}>
+                    {content.contact.dateHelp}
+                  </p>
+  
+                  <label>
+                    <span>{content.contact.fields.travelers}</span>
+                    <input
+                      min="1"
+                      name="travelers"
+                      onChange={(event) =>
+                        updateFormValue("travelers", event.target.value)
+                      }
+                      type="number"
+                      value={formValues.travelers}
+                    />
+                  </label>
+  
+                  <label className="form-grid-wide">
+                    <span>{content.contact.fields.budget}</span>
+                    <input
+                      name="budget"
+                      onChange={(event) =>
+                        updateFormValue("budget", event.target.value)
+                      }
+                      type="text"
+                      value={formValues.budget}
+                    />
+                  </label>
+                </div>
+              ) : (
+                <button
+                  aria-controls={tripDetailsId}
+                  aria-expanded={false}
+                  className="contact-details-toggle"
+                  onClick={() => setTripDetailsOpen(true)}
+                  type="button"
+                >
+                  {content.contact.detailsToggle}
+                </button>
+              )}
 
               <div aria-hidden="true" className="honeypot-field">
                 <input

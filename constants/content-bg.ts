@@ -18,6 +18,7 @@ export const contentBg = {
   headerCta: "Заявете персонална консултация",
   hero: {
     title: "Вашата мечтана почивка, планирана до последния детайл",
+    ctaLabel: "Заявете консултация",
     phoneLinkLabel: "Обадете се веднага",
     scrollLabel: "Продължете надолу",
   },
@@ -96,9 +97,20 @@ export const contentBg = {
     title: "Луксозни дестинации по света",
     viewAllLabel: "Вижте всички дестинации",
   },
+  destinationFilters: {
+    groupLabel: "Филтър по тип пътуване",
+    all: "Всички",
+    categories: {
+      islands: "Острови и плаж",
+      cities: "Градове и култура",
+      europe: "Европа",
+    },
+    resultsLabel: "Показани дестинации: {count}",
+  },
   destinations: [
     {
       name: "Малдиви",
+      category: "islands",
       description: "Вили над океана, спокойствие и усещане за пълен лукс.",
       image:
         "https://images.unsplash.com/photo-1573843981267-be1999ff37cd?auto=format&fit=crop&w=1200&q=88",
@@ -117,6 +129,7 @@ export const contentBg = {
     },
     {
       name: "Сейшели",
+      category: "islands",
       description:
         "Една от най-красивите островни дестинации в света.",
       image:
@@ -136,6 +149,7 @@ export const contentBg = {
     },
     {
       name: "Япония",
+      category: "cities",
       description:
         "Елегантна култура, модерни градове, храмове и изключителна кухня.",
       image:
@@ -155,6 +169,7 @@ export const contentBg = {
     },
     {
       name: "Мавриций",
+      category: "islands",
       description:
         "Перфектна комбинация между релакс и премиум обслужване.",
       image:
@@ -174,6 +189,7 @@ export const contentBg = {
     },
     {
       name: "Занзибар",
+      category: "islands",
       description:
         "Тропически плажове и автентична островна атмосфера.",
       image:
@@ -193,6 +209,7 @@ export const contentBg = {
     },
     {
       name: "Сицилия",
+      category: "europe",
       description:
         "Средиземноморски чар, красиви брегове, история и италианска кухня.",
       image:
@@ -212,6 +229,7 @@ export const contentBg = {
     },
     {
       name: "Дубай",
+      category: "cities",
       description:
         "Съвременен лукс, впечатляваща архитектура и световна класа хотели.",
       image:
@@ -231,6 +249,7 @@ export const contentBg = {
     },
     {
       name: "Китай",
+      category: "cities",
       description:
         "Императорска история, модерни мегаполиси и впечатляващи гледки.",
       image:
@@ -250,6 +269,7 @@ export const contentBg = {
     },
     {
       name: "Доминикана",
+      category: "islands",
       description:
         "Карибски плажове, палми, топъл океан и курортна почивка.",
       image:
@@ -269,6 +289,7 @@ export const contentBg = {
     },
     {
       name: "Сингапур",
+      category: "cities",
       description:
         "Футуристична архитектура, зелени градини, гурме сцена и безупречен ред.",
       image:
@@ -288,6 +309,7 @@ export const contentBg = {
     },
     {
       name: "САЩ",
+      category: "cities",
       description:
         "Големи градове, емблематични гледки, пътешествия с автомобил и премиум преживявания.",
       image:
@@ -307,6 +329,7 @@ export const contentBg = {
     },
     {
       name: "Мексико",
+      category: "islands",
       description:
         "Карибско море, бутикови курорти, култура и ярка гастрономия.",
       image:
@@ -647,13 +670,7 @@ export const contentBg = {
     title: "Заявете своята персонална консултация",
     subtitle:
       "Споделете какво търсите и ще получите внимателно подбрани идеи за Вашето следващо пътуване.",
-    trustTitle: "Защо да изпратите запитване?",
-    trustItems: [
-      "Персонален подход",
-      "Подбрани предложения",
-      "Спестено време",
-      "Внимание към всеки детайл",
-    ],
+    signature: "Богдана Баракова",
     phoneCallout: {
       title: "Предпочитате директен разговор?",
       lead: "Свържете се с нас на",
@@ -675,6 +692,7 @@ export const contentBg = {
       message: "Разкажете накратко какво търсите...",
     },
     dateHelp: "Датите са по желание. Изберете ги от календара.",
+    detailsToggle: "+ Добавете дестинация, дати и бюджет (по желание)",
     requiredMark: "*",
     submit: "Заявете персонална консултация",
     submitting: "Изпращане...",
