@@ -562,6 +562,14 @@ export const contentEn = {
         "From the hotel and location to the experiences on site, everything is arranged with the complete feeling in mind.",
     },
   ],
+  testimonials: {
+    section: {
+      eyebrow: "Testimonials",
+      title: "What our clients say",
+    },
+    // The section stays hidden until real client testimonials are added here.
+    items: [],
+  },
   profileStats: [
     "Dozens of countries visited",
     "Hundreds of landmarks explored",

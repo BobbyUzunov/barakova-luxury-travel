@@ -562,6 +562,14 @@ export const contentBg = {
         "От хотела и локацията до преживяванията на място — всичко се подрежда с мисъл за цялостното усещане.",
     },
   ],
+  testimonials: {
+    section: {
+      eyebrow: "Отзиви",
+      title: "Какво споделят нашите клиенти",
+    },
+    // The section stays hidden until real client testimonials are added here.
+    items: [],
+  },
   profileStats: [
     "Десетки посетени държави",
     "Стотици забележителности",

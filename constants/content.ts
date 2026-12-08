@@ -51,6 +51,13 @@ export type SignatureDestination = {
   image: string;
 };
 
+export type Testimonial = {
+  quote: string;
+  name: string;
+  /** Short trip line, e.g. "Малдиви · медено пътуване". */
+  trip?: string;
+};
+
 export type SectionIntro = {
   eyebrow: string;
   title: string;
@@ -104,6 +111,10 @@ export type SiteContent = {
   };
   trustSection: SectionIntro;
   trustItems: TitledDescription[];
+  testimonials: {
+    section: SectionIntro;
+    items: Testimonial[];
+  };
   profileStats: string[];
   about: {
     eyebrow: string;

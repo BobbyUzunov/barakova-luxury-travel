@@ -13,6 +13,7 @@ import { HeroSection } from "../components/home/sections/hero-section";
 import { ProcessSection } from "../components/home/sections/process-section";
 import { ServicesSection } from "../components/home/sections/services-section";
 import { SignatureSection } from "../components/home/sections/signature-section";
+import { TestimonialsSection } from "../components/home/sections/testimonials-section";
 import { TrustSection } from "../components/home/sections/trust-section";
 import { SiteFooter } from "../components/home/site-footer";
 
@@ -45,6 +46,7 @@ export default async function Page({ params }: PageProps) {
       <DestinationsSection content={content} locale={locale} />
       <CruisesSection content={content} locale={locale} />
       <TrustSection content={content} />
+      <TestimonialsSection content={content} />
       <AboutSection content={content} />
       <SignatureSection content={content} />
       <BlogSection content={content} locale={locale} />
