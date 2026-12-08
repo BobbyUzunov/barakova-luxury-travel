@@ -56,6 +56,9 @@ export const TurnstileWidget = forwardRef<
         }}
         onSuccess={onTokenChange}
         options={{
+          // Verify silently in the background; the widget only appears
+          // when Cloudflare actually needs the visitor to interact.
+          appearance: "interaction-only",
           language: "auto",
           theme: "light",
         }}

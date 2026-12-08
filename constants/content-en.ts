@@ -697,7 +697,7 @@ export const contentEn = {
       travelStartInPast: "The start date cannot be before today.",
       messageTooLong:
         "The message is too long. Shorten your text or the summary before sending.",
-      captcha: "Please confirm you are not a robot.",
+      captcha: "The security check has not finished yet. Please wait a moment and try again.",
       submitError:
         "There was a problem sending your inquiry. Please try again.",
     },
