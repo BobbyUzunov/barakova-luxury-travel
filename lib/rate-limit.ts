@@ -9,8 +9,12 @@ const requestLog = new Map<string, { count: number; resetAt: number }>();
 const chatRequestLog = new Map<string, { count: number; resetAt: number }>();
 
 function createUpstashLimiter(prefix: string, maxRequests: number) {
-  const url = process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
+  // Vercel's Upstash integration injects KV_REST_API_*; a manual setup
+  // uses Upstash's own UPSTASH_REDIS_REST_* names. Accept either.
+  const url =
+    process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
+  const token =
+    process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
 
   if (!url || !token) {
     return null;

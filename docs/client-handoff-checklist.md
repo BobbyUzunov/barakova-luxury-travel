@@ -106,7 +106,7 @@ These items are configured in Vercel and Resend (not in the website UI). Confirm
   - `CONTACT_RECIPIENT_EMAIL` → `info@barakovaluxurytravel.com`
   - `RESEND_FROM_EMAIL` → `Barakova Luxury Travel <info@barakovaluxurytravel.com>`
   - `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY`
-  - `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` (recommended)
+  - `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` (recommended; or `KV_REST_API_URL` / `KV_REST_API_TOKEN` from the Vercel Upstash integration — connected Dec 2026)
   - `OPENAI_API_KEY` (optional — enables AI replies in the chat assistant; FAQ answers work without it)
 - [ ] Turnstile widget allows `barakovaluxurytravel.com` (and `localhost` for development)
 - [ ] Test submission delivers to the Gmail inbox via forwarding

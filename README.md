@@ -100,6 +100,8 @@ UPSTASH_REDIS_REST_URL=
 UPSTASH_REDIS_REST_TOKEN=
 ```
 
+Интеграцията Upstash във Vercel (Storage → Upstash Redis) добавя `KV_REST_API_URL` и `KV_REST_API_TOKEN` — кодът приема и тези имена.
+
 ### Аналитика (по избор)
 
 ```bash
